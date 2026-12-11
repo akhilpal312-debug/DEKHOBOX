@@ -66,8 +66,8 @@ What was checked in this workspace:
 | Test | Result | Evidence |
 | --- | --- | --- |
 | Debug build | Passed | `./gradlew assembleDebug` → `BUILD SUCCESSFUL` |
-| Release APK build | Passed | `app/build/outputs/apk/release/app-release.apk`, 53 MB |
-| Release AAB build | Passed | `app/build/outputs/bundle/release/app-release.aab`, 52 MB |
+| Release APK build | Passed | `dist/DEKHO-BOX-1.0.0-release.apk`, 55 MB |
+| Release AAB build | Passed | `app/build/outputs/bundle/release/app-release.aab`, 54 MB |
 | Package ID | Passed | `aapt2 dump badging`: `com.akhil.dekhobox`, versionCode 1, versionName 1.0.0 |
 | App label | Passed | `application-label:'DEKHO BOX'` |
 | Release signature | Passed | `apksigner verify --print-certs`: `CN=Akhil Pal, OU=DEKHO BOX, O=DEKHO BOX` |

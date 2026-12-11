@@ -74,7 +74,8 @@ keystore/
 *.keystore
 local.properties
 
-# Keep rebrand documentation trackable; build outputs go to GitHub release assets
+# Keep rebrand documentation trackable; the signed APK is published in dist/
 !docs/
 !docs/**
-dist/
+dist/*
+!dist/DEKHO-BOX-1.0.0-release.apk

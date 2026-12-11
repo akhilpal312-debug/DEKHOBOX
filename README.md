@@ -31,6 +31,12 @@ The app plays the approved DEKHO BOX opening animation on launch. The video is b
 
 See [docs/BUILD.md](docs/BUILD.md). Release signing is described in [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md).
 
+## Download
+
+Signed release APK: [DEKHO-BOX-1.0.0-release.apk](dist/DEKHO-BOX-1.0.0-release.apk) (55 MB).
+
+SHA-256: `d676089213bdab4fa1447a490566a413b1c58bf00843d97eec07c65c150fde8a`
+
 ## Legal use only
 
 DEKHO BOX does not host, stream or share any movie file. It is a player and a catalogue browser. Use it only with content you own, content in the public domain, or content under a licence that allows streaming.

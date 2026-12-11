@@ -11,21 +11,21 @@ class PluginsRedesignLogicTest {
 
     @Test
     fun testPluginsGlassTokensIntegrity() {
-        // Base dark background must be #0B0B0F
-        assertEquals(Color(0xFF0B0B0F), PluginsGlassTokens.BaseDarkBackground)
+        // Base dark background must be #0B0C10
+        assertEquals(Color(0xFF0B0C10), PluginsGlassTokens.BaseDarkBackground)
         // Amoled must be pure #000000
         assertEquals(Color(0xFF000000), PluginsGlassTokens.AmoledBackground)
-        // Text dark label on white must be #0B0B0F
-        assertEquals(Color(0xFF0B0B0F), PluginsGlassTokens.TextDark)
+        // Text dark label on white must be #0B0C10
+        assertEquals(Color(0xFF0B0C10), PluginsGlassTokens.TextDark)
         // Hairline width must be 0.5dp
         assertEquals(0.5.dp, PluginsGlassTokens.HairlineWidth)
         // Corner radii
-        assertEquals(8.dp, PluginsGlassTokens.RadiusTiny)
-        assertEquals(12.dp, PluginsGlassTokens.RadiusInput)
+        assertEquals(12.dp, PluginsGlassTokens.RadiusTiny)
+        assertEquals(16.dp, PluginsGlassTokens.RadiusInput)
         assertEquals(13.dp, PluginsGlassTokens.RadiusIcon)
-        assertEquals(16.dp, PluginsGlassTokens.RadiusProviderIcon)
-        assertEquals(28.dp, PluginsGlassTokens.RadiusSheet)
-        assertEquals(28.dp, PluginsGlassTokens.RadiusDialog)
+        assertEquals(20.dp, PluginsGlassTokens.RadiusProviderIcon)
+        assertEquals(32.dp, PluginsGlassTokens.RadiusSheet)
+        assertEquals(32.dp, PluginsGlassTokens.RadiusDialog)
     }
 
     @Test

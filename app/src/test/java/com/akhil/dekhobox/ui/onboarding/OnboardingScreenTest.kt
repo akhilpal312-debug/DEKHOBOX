@@ -31,11 +31,11 @@ class OnboardingScreenTest {
             }
         }
 
-        // Page 0: Continue as Guest should be displayed
-        composeTestRule.onNodeWithText("Continue as Guest").assertIsDisplayed()
+        // Page 0: Explore Dekobox should be displayed
+        composeTestRule.onNodeWithText("Explore Dekobox").assertIsDisplayed()
 
-        // Click Continue as Guest to go to Page 1
-        composeTestRule.onNodeWithText("Continue as Guest").performClick()
+        // Click Explore Dekobox to go to Page 1
+        composeTestRule.onNodeWithText("Explore Dekobox").performClick()
         composeTestRule.waitForIdle()
 
         // Page 1: Check Back and Continue

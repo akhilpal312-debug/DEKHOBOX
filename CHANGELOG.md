@@ -1,5 +1,16 @@
 # Changelog
 
+## DEKHO BOX 1.1.0
+
+UI refresh release. Install over 1.0.0; the signing key is the same.
+
+- New opening animation video, bundled offline (replaces the old animation).
+- New launcher icon, adaptive icon, monochrome icon and in-app logo from the supplied artwork.
+- New theme across every screen: warm ember accent, softer charcoal surfaces, larger corner radii and the Inter typeface.
+- Home header title now uses the fraktur 𝔇𝔢𝔨𝔬𝔟𝔬𝔵 wordmark.
+- Onboarding button now reads "Explore Dekobox".
+- Setup tour: the provider-install step now scrolls the Plugins row into view, so the guide reaches the plugin installation screen every time.
+
 ## DEKHO BOX 1.0.0
 
 First DEKHO BOX release. Based on Euthopiar 1.8.1.

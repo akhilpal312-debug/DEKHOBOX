@@ -25,23 +25,25 @@ val LocalAppSurfaces = staticCompositionLocalOf<AppSurfaces> {
 // Semantic Color Tokens (Calm Dark Design System)
 // ============================================================================
 
-val Background = Color(0xFF0B0B0F)
-val SurfaceLow = Color(0xFF14141A)     // Cards, content rows, poster surfaces
-val SurfaceMid = Color(0xFF1C1C24)     // Bottom sheets, dialogs, search inputs
-val SurfaceHigh = Color(0xFF26262F)    // Selected pills, pressed surfaces
+val Background = Color(0xFF0B0C10)
+val SurfaceLow = Color(0xFF16171E)     // Cards, content rows, poster surfaces
+val SurfaceMid = Color(0xFF1E2028)     // Bottom sheets, dialogs, search inputs
+val SurfaceHigh = Color(0xFF2A2C36)    // Selected pills, pressed surfaces
 val OverlayScrim = Color(0x99000000)   // 60% black scrim
 val Outline = Color(0x1AFFFFFF)        // 10% white hairline border
 val BorderSubtle = Outline
 
 
 val TextPrimary = Color(0xFFFFFFFF)
-val TextSecondary = Color(0xFFB3B3BD)  // WCAG AA on Background (>= 4.5:1)
-val TextTertiary = Color(0xFF8A8A96)   // Captions, subtle metadata (>= 3:1)
+val TextSecondary = Color(0xFFC3C5CE)  // WCAG AA on Background (>= 4.5:1)
+val TextTertiary = Color(0xFF9A9DA8)   // Captions, subtle metadata (>= 3:1)
 val TextWhite96 = Color.White.copy(alpha = 0.96f)
 val TextWhite72 = Color.White.copy(alpha = 0.72f)
 val TextWhite54 = Color.White.copy(alpha = 0.54f)
 
-val Accent = Color(0xFFE50914)         // Single vibrant accent for progress & active indicators
+val Accent = Color(0xFFFF6B2C)         // Warm ember accent from the DEKHO BOX logo
+val AccentDeep = Color(0xFFFF3D14)     // Gradient end for the logo-style ember sweep
+val AccentGlow = Color(0x33FF6B2C)     // Soft ember halo behind active elements
 val Success = Color(0xFF34C759)
 val Warning = Color(0xFFFF9F0A)
 val Error = Color(0xFFFF453A)
@@ -71,7 +73,7 @@ object DekhoBoxColors {
     val SurfaceDisabled = Color.White.copy(alpha = 0.04f)
 
     // Calibrated frosted glass fills & opaque non-blur fallbacks
-    val GlassBaseDark = Color(0xFF0F1219)
+    val GlassBaseDark = Color(0xFF12141B)
     val GlassAmoledBase = Color(0xFF06070A)
     val GlassFallbackDark = Color(0xFF0F1219).copy(alpha = 0.95f)
     val GlassFallbackAmoled = Color(0xFF050507).copy(alpha = 0.95f)
@@ -106,10 +108,11 @@ object DekhoBoxColors {
     val WarningSurface = Warning.copy(alpha = 0.14f)
 
     // Ambient backdrop washes (low-saturation atmospheric tint, <=14% max alpha in composables)
-    val AmbientIndigo = Color(0xFF1E243B)
-    val AmbientViolet = Color(0xFF28213D)
-    val AmbientTeal = Color(0xFF162C33)
-    val AmbientRose = Color(0xFF331B26)
+    val AmbientIndigo = Color(0xFF1B2136)
+    val AmbientViolet = Color(0xFF2B2138)
+    val AmbientTeal = Color(0xFF152B31)
+    val AmbientRose = Color(0xFF33191B)
+    val AmbientEmber = Color(0xFF3A1E10)
 }
 
 val SpecularBorderBrush = androidx.compose.ui.graphics.Brush.verticalGradient(

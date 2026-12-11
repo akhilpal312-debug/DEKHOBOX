@@ -13,7 +13,7 @@
 | Package ID / namespace | `com.akhil.dekhobox` |
 | Core module namespace | `com.akhil.dekhobox.core` |
 | Developer | Akhil Pal |
-| Version | 1.0.0 (versionCode 1) |
+| Version | 1.1.0 (versionCode 2) |
 | Signing | `keystore/dekhobox-release.jks`, see [RELEASE_SIGNING.md](RELEASE_SIGNING.md) |
 
 ## Changed files
@@ -66,9 +66,9 @@ What was checked in this workspace:
 | Test | Result | Evidence |
 | --- | --- | --- |
 | Debug build | Passed | `./gradlew assembleDebug` → `BUILD SUCCESSFUL` |
-| Release APK build | Passed | `dist/DEKHO-BOX-1.0.0-release.apk`, 55 MB |
+| Release APK build | Passed | `dist/DEKHO-BOX-1.1.0-release.apk`, 51 MB |
 | Release AAB build | Passed | `app/build/outputs/bundle/release/app-release.aab`, 54 MB |
-| Package ID | Passed | `aapt2 dump badging`: `com.akhil.dekhobox`, versionCode 1, versionName 1.0.0 |
+| Package ID | Passed | `aapt2 dump badging`: `com.akhil.dekhobox`, versionCode 2, versionName 1.1.0 |
 | App label | Passed | `application-label:'DEKHO BOX'` |
 | Release signature | Passed | `apksigner verify --print-certs`: `CN=Akhil Pal, OU=DEKHO BOX, O=DEKHO BOX` |
 | Splash video packaged | Passed | `aapt2 dump resources`: `raw/dekho_box_splash` |

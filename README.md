@@ -4,7 +4,7 @@
 
 - Developer: **Akhil Pal**
 - Android package ID: `com.akhil.dekhobox`
-- Version: 1.0.0 (versionCode 1)
+- Version: 1.1.0 (versionCode 2)
 
 ## What it does
 
@@ -33,9 +33,9 @@ See [docs/BUILD.md](docs/BUILD.md). Release signing is described in [docs/RELEAS
 
 ## Download
 
-Signed release APK: [DEKHO-BOX-1.0.0-release.apk](dist/DEKHO-BOX-1.0.0-release.apk) (55 MB).
+Signed release APK: [DEKHO-BOX-1.1.0-release.apk](dist/DEKHO-BOX-1.1.0-release.apk) (51 MB).
 
-SHA-256: `d676089213bdab4fa1447a490566a413b1c58bf00843d97eec07c65c150fde8a`
+SHA-256: `36c228c7d54591aa1a099ab006baca4c58add40b6ab9c19311ecb05f895f6cd9`
 
 ## Legal use only
 

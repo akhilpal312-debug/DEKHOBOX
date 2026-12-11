@@ -18,19 +18,19 @@ class SettingsPagesOverhaulTest {
         assertEquals(Color(0xFF000000), SettingsTokens.AmoledBackground)
 
         // TextDark for white pills must be #0B0B0F
-        assertEquals(Color(0xFF0B0B0F), SettingsTokens.TextDark)
+        assertEquals(Color(0xFF0B0C10), SettingsTokens.TextDark)
 
         // Hairline divider and border widths must be 0.5dp
         assertEquals(0.5.dp, SettingsTokens.HairlineWidth)
 
         // Glass radii tokens
-        assertEquals(8.dp, SettingsTokens.RadiusChip)
-        assertEquals(12.dp, SettingsTokens.RadiusControl)
+        assertEquals(12.dp, SettingsTokens.RadiusChip)
+        assertEquals(16.dp, SettingsTokens.RadiusControl)
         assertEquals(13.dp, SettingsTokens.RadiusTile)
         assertEquals(15.dp, SettingsTokens.RadiusTileEmblem)
         assertEquals(18.dp, SettingsTokens.RadiusPopover)
-        assertEquals(20.dp, SettingsTokens.RadiusPreviewCard)
-        assertEquals(28.dp, SettingsTokens.RadiusDialog)
+        assertEquals(24.dp, SettingsTokens.RadiusPreviewCard)
+        assertEquals(32.dp, SettingsTokens.RadiusDialog)
         assertEquals(999.dp, SettingsTokens.RadiusPill)
     }
 
@@ -79,11 +79,11 @@ class SettingsPagesOverhaulTest {
 
     @Test
     fun testIntegrationDialogTokensAndGeometry() {
-        assertEquals(28.dp, com.akhil.dekhobox.ui.theme.DekhoBoxGlassTokens.RadiusDialog)
+        assertEquals(32.dp, com.akhil.dekhobox.ui.theme.DekhoBoxGlassTokens.RadiusDialog)
         assertEquals(24.dp, com.akhil.dekhobox.ui.theme.DekhoBoxGlassTokens.BlurRadius)
         assertEquals(0.5.dp, com.akhil.dekhobox.ui.theme.DekhoBoxGlassTokens.HairlineWidth)
         assertEquals(0.65f, com.akhil.dekhobox.ui.theme.DekhoBoxGlassTokens.ScrimAlpha, 0.001f)
-        assertEquals(Color(0xFF0F1219), com.akhil.dekhobox.ui.theme.DekhoBoxGlassTokens.BaseDark)
-        assertEquals(Color(0xFF0B0B0F), com.akhil.dekhobox.ui.theme.DekhoBoxGlassTokens.TextDark)
+        assertEquals(Color(0xFF12141B), com.akhil.dekhobox.ui.theme.DekhoBoxGlassTokens.BaseDark)
+        assertEquals(Color(0xFF0B0C10), com.akhil.dekhobox.ui.theme.DekhoBoxGlassTokens.TextDark)
     }
 }

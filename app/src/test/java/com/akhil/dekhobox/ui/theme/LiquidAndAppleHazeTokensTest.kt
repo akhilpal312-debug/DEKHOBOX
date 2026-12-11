@@ -81,7 +81,7 @@ class LiquidAndAppleHazeTokensTest {
         assertTrue(DekhoBoxMotionTokens.SpringNavbarExit.dampingRatio >= 0.9f)
         assertTrue(DekhoBoxMotionTokens.SpringNavbarEnter.stiffness > DekhoBoxMotionTokens.SpringNavbarExit.stiffness)
         assertTrue(DekhoBoxMotionTokens.SpringNavbarLiquidSlide.stiffness < DekhoBoxMotionTokens.SpringSpatial.stiffness)
-        assertEquals(Color(0xFF0F1219), DekhoBoxGlassTokens.BaseDark)
+        assertEquals(Color(0xFF12141B), DekhoBoxGlassTokens.BaseDark)
     }
 
     @Test

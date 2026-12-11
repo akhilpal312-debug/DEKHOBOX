@@ -21,8 +21,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
@@ -177,8 +179,32 @@ fun SettingsRootScreen(
             maxContentWidth = Dimens.maxContentWidth,
             bottom = listBottomPadding
         )
+        val settingsListState = rememberLazyListState()
+        val walkthroughStep by com.akhil.dekhobox.ui.walkthrough.WalkthroughCoordinator.instance
+            .currentStep.collectAsState()
+
+        // The Plugins row sits below the fold. When the setup tour reaches its step, scroll the
+        // row into view so its spotlight target exists and the guide never stalls on a blank step.
+        LaunchedEffect(walkthroughStep) {
+            if (walkthroughStep != com.akhil.dekhobox.ui.walkthrough.WalkthroughStep.STEP_2_PLUGINS_TILE) {
+                return@LaunchedEffect
+            }
+            repeat(12) {
+                val info = settingsListState.layoutInfo
+                val row = info.visibleItemsInfo.firstOrNull { it.key == "row_plugins" }
+                if (row != null) {
+                    val target = row.offset - (info.viewportSize.height - row.size) / 2
+                    settingsListState.animateScrollBy(target.toFloat())
+                    return@LaunchedEffect
+                }
+                if (info.visibleItemsInfo.isEmpty()) return@LaunchedEffect
+                settingsListState.animateScrollBy(info.viewportSize.height * 0.7f)
+            }
+        }
+
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
+            state = settingsListState,
             contentPadding = centeredPadding
         ) {
             // 1. Headline "Settings"

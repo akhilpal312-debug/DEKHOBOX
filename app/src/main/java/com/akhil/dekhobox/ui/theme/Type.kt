@@ -24,9 +24,27 @@ val InterFontFamily = FontFamily(
     Font(R.font.inter_bold, FontWeight.Bold)
 )
 
-val AppFontFamily = JetBrainsSansFontFamily
+/**
+ * Blackletter wordmark family. Noto Sans Math carries the Mathematical Fraktur
+ * glyphs (U+1D504..U+1D537) used by the DEKHO BOX header title, so the fraktur
+ * text renders on every device without system font fallbacks.
+ */
+val DekhoBoxWordmarkFontFamily = FontFamily(
+    Font(R.font.noto_sans_math, FontWeight.Normal)
+)
+
+val AppFontFamily = InterFontFamily
 
 object AppTypography {
+    /** Fraktur wordmark used in the Home header and splash fallback. */
+    val wordmark = TextStyle(
+        fontFamily = DekhoBoxWordmarkFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 24.sp,
+        lineHeight = 30.sp,
+        letterSpacing = 0.sp,
+        color = TextPrimary
+    )
     val displayHero = TextStyle(
         fontFamily = AppFontFamily,
         fontWeight = FontWeight.Bold,

@@ -10,14 +10,14 @@ import androidx.compose.ui.unit.dp
 // Shape Tokens (Canonical Concentric 4dp-Grid System)
 // ============================================================================
 object DekhoBoxRadii {
-    val xs: Dp = 4.dp
-    val s: Dp = 8.dp
-    val m: Dp = 12.dp
-    val card: Dp = 16.dp
-    val l: Dp = 20.dp
-    val pill: Dp = 24.dp
-    val dialog: Dp = 28.dp
-    val sheet: Dp = 28.dp
+    val xs: Dp = 6.dp
+    val s: Dp = 12.dp
+    val m: Dp = 16.dp
+    val card: Dp = 20.dp
+    val l: Dp = 24.dp
+    val pill: Dp = 28.dp
+    val dialog: Dp = 32.dp
+    val sheet: Dp = 32.dp
 
     /**
      * Enforces optical nested radius math: R_inner = max(4.dp, R_outer - inset).

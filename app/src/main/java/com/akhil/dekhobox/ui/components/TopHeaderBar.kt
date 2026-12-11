@@ -61,6 +61,7 @@ import com.akhil.dekhobox.ui.theme.DekhoBoxColors
 import com.akhil.dekhobox.ui.theme.DekhoBoxGlassTokens
 import com.akhil.dekhobox.ui.theme.DekhoBoxHeaderHazeTokens
 import com.akhil.dekhobox.ui.theme.DekhoBoxHeaderTokens
+import com.akhil.dekhobox.ui.theme.DekhoBoxWordmarkFontFamily
 import com.akhil.dekhobox.ui.theme.DekhoBoxMotionTokens
 import com.akhil.dekhobox.ui.theme.GoldAccent
 import com.akhil.dekhobox.ui.theme.LiquidBackdropController
@@ -375,12 +376,11 @@ fun TopHeaderBar(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "DEKHO BOX",
-                style = AppTypography.titleMedium.copy(
-                    fontFamily = AppFontFamily,
-                    fontWeight = FontWeight.Medium,
-                    fontSize = 15.sp,
-                    letterSpacing = 0.2.em
+                text = "\uD835\uDD07\uD835\uDD22\uD835\uDD28\uD835\uDD2C\uD835\uDD1F\uD835\uDD2C\uD835\uDD35",
+                style = AppTypography.wordmark.copy(
+                    fontFamily = DekhoBoxWordmarkFontFamily,
+                    fontSize = 26.sp,
+                    letterSpacing = 0.sp
                 ),
                 color = Color.White,
                 maxLines = 1,

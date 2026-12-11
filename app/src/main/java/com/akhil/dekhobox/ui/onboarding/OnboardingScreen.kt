@@ -548,7 +548,7 @@ private fun OnboardingPage1Welcome(
                     Spacer(modifier = Modifier.height(Dimens.spacing12))
 
                     OnboardingWhitePillButton(
-                        text = "Continue as Guest",
+                        text = "Explore Dekobox",
                         onClick = onGetStarted,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -606,7 +606,7 @@ private fun OnboardingPage1Welcome(
                 Spacer(modifier = Modifier.height(Dimens.spacing12))
 
                 OnboardingWhitePillButton(
-                    text = "Continue as Guest",
+                    text = "Explore Dekobox",
                     onClick = onGetStarted,
                     modifier = Modifier.fillMaxWidth(),
                 )

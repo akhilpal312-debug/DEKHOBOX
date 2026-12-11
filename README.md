@@ -1,45 +1,48 @@
-# DekhoBox
+# DEKHO BOX
 
-**DekhoBox** is an open source movie app. Watch, browse and organise movies on your device. It is free software, and the community builds it in the open.
+**DEKHO BOX** is a modern Android app to discover and watch movies, TV series and anime. It has a dark, cinematic interface, local profiles, a watchlist, downloads and plugin-based sources.
 
-> Status: early stage. This repository starts the project. The app code lands with the first releases.
+- Developer: **Akhil Pal**
+- Android package ID: `com.akhil.dekhobox`
+- Version: 1.0.0 (versionCode 1)
 
-## Why DekhoBox
+## What it does
 
-- **Free and open source.** The full source is here. Nobody can lock it away.
-- **No ads, no tracking.** No accounts, no analytics, no hidden data collection.
-- **Local first.** Your watchlist and history stay on your device.
-- **Works with open catalogues.** Use any legal, public catalogue or your own media library.
+- Browse and search movies, series and anime
+- Details with cast, ratings, trailer and episodes
+- Playback with Media3 ExoPlayer, external players and casting
+- Watchlist, playlists, continue watching and watch history
+- Downloads for offline viewing
+- Local profiles with avatars, a custom photo and optional PIN lock
+- Optional Trakt and Simkl sync, and Debrid link services
+- Android TV companion pairing
 
-## Planned features
+## Local profiles, no account needed
 
-- Browse and search movies by title, genre and year
-- Movie details: cast, synopsis, trailer link, ratings
-- Watchlist and watch history
-- Subtitles and multiple audio tracks
-- Player with speed, seek and full screen
-- Dark theme by default
+You can open the app and use it without any sign-in. Create one or more profiles on the device. Each profile keeps its own avatar, photo, watch history, continue watching and watchlist. Profile data is saved in local storage (SharedPreferences and files).
+
+Google sign-in and Google cloud sync were removed from this build. Cloud sync is not available in this version. Optional Trakt and Simkl accounts work as separate integrations.
+
+## Opening animation
+
+The app plays the approved DEKHO BOX opening animation on launch. The video is bundled in `app/src/main/res/raw/dekho_box_splash.mp4`, so it works offline. A static logo splash is shown if the video cannot play. See [docs/BUILD.md](docs/BUILD.md).
+
+## Build
+
+See [docs/BUILD.md](docs/BUILD.md). Release signing is described in [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md).
 
 ## Legal use only
 
-DekhoBox does not host, stream or share any movie file. It is a player and a catalogue browser. Use it only with content you own, content in the public domain, or content under a licence that allows streaming. Do not use it to break copyright law.
+DEKHO BOX does not host, stream or share any movie file. It is a player and a catalogue browser. Use it only with content you own, content in the public domain, or content under a licence that allows streaming.
 
-## Build and run
+## Credits and licence
 
-The build steps come with the first code release. Watch this space, or open an issue to help pick the stack.
+DEKHO BOX is a rebranded and modified version of the open-source **Euthopiar** project by TheARCreactorGUY, used under the **GNU General Public License v3.0**. The original copyright notices and the licence are kept. See [LICENSE](LICENSE) and [docs/REBRAND_REPORT.md](docs/REBRAND_REPORT.md).
 
-## Contribute
+Third-party assets and notices:
 
-All help is welcome:
+- Launcher icon and logo: supplied by the DEKHO BOX project owner.
+- Avatar style **Lorelei** by Lisa Wischofsky, **Open Peeps** by Pablo Stanley, via DiceBear. Both collections are released under CC0 1.0. The PNG files were generated from the DiceBear API and bundled in `app/src/main/assets/profiles/`.
+- Application libraries: Apache 2.0 and MIT licensed components listed in the in-app About screen and in the project licences.
 
-1. Open an issue to report a bug or suggest a feature.
-2. Start a discussion for bigger ideas.
-3. Send a pull request. Keep it small and focused.
-
-Use clear commit messages. Match the code style of the files you touch.
-
-## Licence
-
-DekhoBox is released under the **GNU General Public License v3.0**. See [LICENSE](LICENSE).
-
-You can use, study, change and share the code. If you share a changed version, you must share its source under the same licence.
+If you share a changed version, you must share its source under the same licence.

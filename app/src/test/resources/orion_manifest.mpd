@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011"
+     type="static"
+     mediaPresentationDuration="PT2M0S"
+     minBufferTime="PT2S"
+     profiles="urn:mpeg:dash:profile:isoff-live:2011">
+  <BaseURL>https://cdn.example.com/video.mp4?Policy=abc&Signature=SIG123&Key-Pair-Id=KP1</BaseURL>
+  <Period id="1" start="PT0S" duration="PT2M0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SegmentTemplate timescale="1000" duration="4000"
+                       initialization="init-$RepresentationID$.mp4"
+                       media="seg-$RepresentationID$-$Number$.m4s"
+                       startNumber="1" />
+      <Representation id="v1" bandwidth="1500000" width="1920" height="1080" codecs="hev1.1.6.L93.B0" />
+    </AdaptationSet>
+  </Period>
+</MPD>

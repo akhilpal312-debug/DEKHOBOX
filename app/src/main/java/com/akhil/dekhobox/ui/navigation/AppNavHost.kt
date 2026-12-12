@@ -1066,6 +1066,64 @@ fun AppNavHost(
             }
 
             composable(
+                route = NavTab.ANIME.route,
+                enterTransition = {
+                    DekhoBoxNavTransitions.tabEnter(
+                        fromRoute = initialState.destination.route,
+                        toRoute = targetState.destination.route,
+                        reduceMotion = reduceMotion,
+                        isLiquidGlass = isLiquidStyleActive,
+                        isRtl = isRtl
+                    )
+                },
+                exitTransition = {
+                    DekhoBoxNavTransitions.tabExit(
+                        fromRoute = initialState.destination.route,
+                        toRoute = targetState.destination.route,
+                        reduceMotion = reduceMotion,
+                        isLiquidGlass = isLiquidStyleActive,
+                        isRtl = isRtl
+                    )
+                },
+                popEnterTransition = {
+                    DekhoBoxNavTransitions.tabEnter(
+                        fromRoute = initialState.destination.route,
+                        toRoute = targetState.destination.route,
+                        reduceMotion = reduceMotion,
+                        isLiquidGlass = isLiquidStyleActive,
+                        isRtl = isRtl
+                    )
+                },
+                popExitTransition = {
+                    DekhoBoxNavTransitions.tabExit(
+                        fromRoute = initialState.destination.route,
+                        toRoute = targetState.destination.route,
+                        reduceMotion = reduceMotion,
+                        isLiquidGlass = isLiquidStyleActive,
+                        isRtl = isRtl
+                    )
+                }
+            ) {
+                com.akhil.dekhobox.ui.anime.AnimeScreen(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .hazeSource(state = navbarHazeState),
+                    onMediaClick = { item: MediaItem ->
+                        navController.navigateSafely(
+                            buildDetailsRoute(
+                                mediaId = item.id,
+                                provider = item.provider,
+                                type = item.type.name,
+                                title = item.title,
+                                posterUrl = item.posterUrl ?: item.backdropUrl,
+                                logoUrl = item.logoUrl
+                            )
+                        )
+                    }
+                )
+            }
+
+            composable(
                 route = NavTab.LIBRARY.route,
                 enterTransition = {
                     DekhoBoxNavTransitions.tabEnter(

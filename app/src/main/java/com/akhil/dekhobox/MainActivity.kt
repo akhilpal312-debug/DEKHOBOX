@@ -210,6 +210,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         PipController.onRequestPip = { enterPipMode() }
+        runCatching { com.akhil.dekhobox.data.update.AppUpdateManager.getInstance(applicationContext).onAppResumed() }
         com.akhil.dekhobox.data.tv.TvCompanionManager.getInstance(applicationContext).onAppForegrounded()
         lifecycleScope.launch(Dispatchers.IO) {
             if (com.akhil.dekhobox.ui.splash.AppLaunchCoordinator.isIgnitionActive.value) {

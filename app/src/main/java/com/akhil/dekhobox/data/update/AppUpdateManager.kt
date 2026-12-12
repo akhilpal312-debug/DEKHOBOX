@@ -113,6 +113,12 @@ class AppUpdateManager private constructor(private val context: Context) {
     private val _autoPopupShownForSession = MutableStateFlow(false)
     val autoPopupShownForSession: StateFlow<Boolean> = _autoPopupShownForSession.asStateFlow()
 
+    // Install permission hand-off: after the user grants "install unknown apps" and comes back,
+    // the installer opens on its own so no second tap is needed.
+    private var awaitingInstallPermission = false
+    private var pendingInstallApk: File? = null
+    private var pendingInstallFallbackUrl: String? = null
+
     fun getCurrentVersionName(): String {
         return try {
             context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.0.0"
@@ -380,6 +386,9 @@ class AppUpdateManager private constructor(private val context: Context) {
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 if (!context.packageManager.canRequestPackageInstalls()) {
+                    pendingInstallApk = apkFile
+                    pendingInstallFallbackUrl = fallbackUrl
+                    awaitingInstallPermission = true
                     val settingsIntent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
                         data = Uri.parse("package:${context.packageName}")
                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -388,6 +397,10 @@ class AppUpdateManager private constructor(private val context: Context) {
                     return
                 }
             }
+
+            awaitingInstallPermission = false
+            pendingInstallApk = null
+            pendingInstallFallbackUrl = null
 
             val apkUri = FileProvider.getUriForFile(
                 context,
@@ -404,6 +417,28 @@ class AppUpdateManager private constructor(private val context: Context) {
             context.startActivity(installIntent)
         } catch (_: Exception) {
             openInBrowser(fallbackUrl)
+        }
+    }
+
+    /**
+     * Call from the host activity's onResume. If we sent the user to the install-permission screen,
+     * this re-opens the installer once the permission is granted.
+     */
+    fun onAppResumed() {
+        if (!awaitingInstallPermission) return
+        val apkFile = pendingInstallApk ?: return
+        val permissionGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+            context.packageManager.canRequestPackageInstalls()
+        // Still not allowed: keep the download pending, but never bounce the user back to Settings.
+        if (!permissionGranted) return
+        awaitingInstallPermission = false
+        pendingInstallApk = null
+        val f = pendingInstallFallbackUrl ?: AppUpdateConfig.GITHUB_RELEASES_URL
+        pendingInstallFallbackUrl = null
+        // Let the returning activity finish its resume pass before the installer takes focus.
+        scope.launch {
+            kotlinx.coroutines.delay(350L)
+            triggerInstallApk(apkFile, f)
         }
     }
 

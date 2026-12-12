@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -122,7 +124,7 @@ fun PosterHeroPager(
     Column(modifier = modifier.fillMaxWidth()) {
         HorizontalPager(
             state = pagerState,
-            contentPadding = PaddingValues(horizontal = 56.dp),
+            contentPadding = PaddingValues(horizontal = 20.dp),
             pageSpacing = 12.dp,
             modifier = Modifier.fillMaxWidth()
         ) { page ->
@@ -143,8 +145,8 @@ fun PosterHeroPager(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(0.68f)
-                        .clip(RoundedCornerShape(26.dp))
+                        .aspectRatio(16f / 9f)
+                        .clip(RoundedCornerShape(18.dp))
                         .background(SurfaceLow)
                         .clickable(
                             role = Role.Button,
@@ -153,15 +155,15 @@ fun PosterHeroPager(
                         )
                 ) {
                     AsyncImage(
-                        model = item.posterUrl ?: item.backdropUrl,
+                        model = item.backdropUrl ?: item.posterUrl,
                         contentDescription = item.title,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(0.68f)
+                        modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
                     )
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(120.dp)
+                            .height(80.dp)
                             .align(Alignment.BottomCenter)
                             .background(
                                 Brush.verticalGradient(
@@ -172,12 +174,12 @@ fun PosterHeroPager(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
                     text = item.title,
                     color = TextPrimary,
-                    fontSize = 26.sp,
+                    fontSize = 21.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = AppFontFamily,
                     textAlign = TextAlign.Center,
@@ -285,36 +287,39 @@ fun PosterGridSection(
             fontFamily = AppFontFamily,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 12.dp)
         )
-        items.chunked(2).forEach { pair ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 6.dp),
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val cardWidth = (maxWidth - 40.dp - 14.dp) / 2
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 20.dp),
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                pair.forEach { item ->
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .aspectRatio(0.72f)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(SurfaceLow)
-                            .clickable(
-                                role = Role.Button,
-                                onClickLabel = "Open ${item.title}",
-                                onClick = { onItemClick(item) }
-                            )
-                    ) {
-                        AsyncImage(
-                            model = item.posterUrl ?: item.backdropUrl,
-                            contentDescription = item.title,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxWidth().aspectRatio(0.72f)
-                        )
+                itemsIndexed(items = items.chunked(2), key = { _, pair -> pair.first().id }) { _, pair ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        pair.forEach { item ->
+                            Box(
+                                modifier = Modifier
+                                    .width(cardWidth)
+                                    .aspectRatio(0.72f)
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(SurfaceLow)
+                                    .clickable(
+                                        role = Role.Button,
+                                        onClickLabel = "Open ${item.title}",
+                                        onClick = { onItemClick(item) }
+                                    )
+                            ) {
+                                AsyncImage(
+                                    model = item.posterUrl ?: item.backdropUrl,
+                                    contentDescription = item.title,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.fillMaxWidth().aspectRatio(0.72f)
+                                )
+                            }
+                        }
+                        if (pair.size == 1) {
+                            Spacer(modifier = Modifier.width(cardWidth))
+                        }
                     }
-                }
-                if (pair.size == 1) {
-                    Spacer(modifier = Modifier.weight(1f))
                 }
             }
         }

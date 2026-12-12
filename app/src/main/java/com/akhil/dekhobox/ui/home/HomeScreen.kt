@@ -388,6 +388,19 @@ fun HomeScreen(
                             },
                             pageCount = { if (heroItemCount > 1) heroItemCount * 1000 else heroItemCount.coerceAtLeast(1) }
                         )
+
+                        // Auto-advance the top banner so it scrolls on its own.
+                        LaunchedEffect(heroItemCount, isReducedMotion) {
+                            if (heroItemCount <= 1 || isReducedMotion) return@LaunchedEffect
+                            while (true) {
+                                delay(4500L)
+                                if (!pagerState.isScrollInProgress) {
+                                    runCatching {
+                                        pagerState.animateScrollToPage(pagerState.currentPage + 1)
+                                    }
+                                }
+                            }
+                        }
                     val rankedTop10Row = remember(state.filteredRows) {
                         state.filteredRows.firstOrNull { row ->
                             val t = row.title.trim().lowercase()
@@ -465,6 +478,13 @@ fun HomeScreen(
                         } else {
                             contentRowsForTab
                         }
+                    }
+                    // Top 10 sits in the middle of the feed instead of at the top.
+                    val rowsBeforeTopTen = remember(remainingRows) {
+                        remainingRows.take((remainingRows.size + 1) / 2)
+                    }
+                    val rowsAfterTopTen = remember(remainingRows) {
+                        remainingRows.drop((remainingRows.size + 1) / 2)
                     }
 
                     Box(
@@ -638,7 +658,56 @@ fun HomeScreen(
                                 }
                             }
 
-                            // 4. Universal TMDB Top 10 today Row
+                            if (selectedTab == HomeFilterTab.ANIME && contentRowsForTab.isEmpty() && isAnimeLoading) {
+                                item(key = "anime_tab_loader", contentType = "loader") {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(120.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        CircularProgressIndicator(
+                                            modifier = Modifier.size(28.dp),
+                                            strokeWidth = 2.dp
+                                        )
+                                    }
+                                }
+                            }
+
+                            // 5. Multi-Category Content Rows (Progressively Loaded & Virtualized)
+                            itemsIndexed(
+                                items = rowsBeforeTopTen,
+                                key = { _, row -> "stremio_${row.title}_${row.subtitle.orEmpty()}_${row.eyebrow.orEmpty()}" },
+                                contentType = { _, _ -> "catalog_row" }
+                            ) { index, row ->
+                                val rowKey = "${selectedTab}_${row.title}_${row.subtitle.orEmpty()}"
+                                val stagger = index + 3
+                                if (row.items.isEmpty()) {
+                                    CompactErrorState(
+                                        message = "Could not load ${row.title}",
+                                        onRetry = { viewModel.refreshCatalog() },
+                                        modifier = Modifier.gpuStaggeredEntrance(
+                                            key = rowKey,
+                                            index = stagger,
+                                            revealedKeys = revealedRowKeys
+                                        )
+                                    )
+                                } else {
+                                    ContentRow(
+                                        row = row,
+                                        sectionLabelStyle = sectionLabelStyle,
+                                        onItemClick = { onMediaClick(it) },
+                                        onItemLongClick = { quickActionItem = it },
+                                        modifier = Modifier.gpuStaggeredEntrance(
+                                            key = rowKey,
+                                            index = stagger,
+                                            revealedKeys = revealedRowKeys
+                                        )
+                                    )
+                                }
+                            }
+
+                            // 5. Top 10 today (middle of the feed)
                             if (topTenForTab.isNotEmpty()) {
                                 item(key = "universal_top_10", contentType = "top_10") {
                                     TopTenRow(
@@ -669,29 +738,12 @@ fun HomeScreen(
                                 }
                             }
 
-                            if (selectedTab == HomeFilterTab.ANIME && contentRowsForTab.isEmpty() && isAnimeLoading) {
-                                item(key = "anime_tab_loader", contentType = "loader") {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .height(120.dp),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        CircularProgressIndicator(
-                                            modifier = Modifier.size(28.dp),
-                                            strokeWidth = 2.dp
-                                        )
-                                    }
-                                }
-                            }
-
-                            // 5. Multi-Category Content Rows (Progressively Loaded & Virtualized)
                             itemsIndexed(
-                                items = remainingRows,
+                                items = rowsAfterTopTen,
                                 key = { _, row -> "stremio_${row.title}_${row.subtitle.orEmpty()}_${row.eyebrow.orEmpty()}" },
                                 contentType = { _, _ -> "catalog_row" }
                             ) { index, row ->
-                                val rowKey = "${selectedTab}_${row.title}_${row.subtitle.orEmpty()}"
+                                val rowKey = "${selectedTab}_${row.title}_${row.subtitle.orEmpty()}_after_top10"
                                 val stagger = index + 3
                                 if (row.items.isEmpty()) {
                                     CompactErrorState(

@@ -131,6 +131,7 @@ enum class NavTab(
 ) {
     HOME("home", "Home", DekhoBoxIcons.Home),
     SEARCH("search", "Search", DekhoBoxIcons.Search),
+    ANIME("anime", "Anime", DekhoBoxIcons.Anime),
     LIBRARY("library", "Library", DekhoBoxIcons.Library),
     PROFILE("profile", "Profile", DekhoBoxIcons.Profile);
 
@@ -149,6 +150,7 @@ fun normalizeNavTabRoute(route: String?): String {
         base == "settings" || base.startsWith("settings/") || base == "profile" || base.startsWith("profile/") -> NavTab.PROFILE.route
         base == "downloads" || base.startsWith("downloads/") || base == "library" || base.startsWith("library/") -> NavTab.LIBRARY.route
         base == "search" || base.startsWith("search/") -> NavTab.SEARCH.route
+        base == "anime" || base.startsWith("anime/") -> NavTab.ANIME.route
         base == "home" || base.startsWith("home/") -> NavTab.HOME.route
         else -> base
     }

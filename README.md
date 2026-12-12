@@ -4,11 +4,12 @@
 
 - Developer: **Akhil Pal**
 - Android package ID: `com.akhil.dekhobox`
-- Version: 1.2.0 (versionCode 3)
+- Version: 1.3.0 (versionCode 4)
 
 ## What it does
 
 - Browse and search movies, series and anime
+- Five-tab bottom bar: Home, Search, Anime, Library and Profile
 - Details with cast, ratings, trailer and episodes
 - Playback with Media3 ExoPlayer, external players and casting
 - Watchlist, playlists, continue watching and watch history
@@ -33,11 +34,11 @@ See [docs/BUILD.md](docs/BUILD.md). Release signing is described in [docs/RELEAS
 
 ## Download
 
-Signed release APK: [DEKHO-BOX-1.2.0-release.apk](dist/DEKHO-BOX-1.2.0-release.apk) (51 MB).
+Signed release APK: [DEKHO-BOX-1.3.0-release.apk](dist/DEKHO-BOX-1.3.0-release.apk).
 
-SHA-256: `56ad7672385bebf7077f900080011be355a446e8711559c360780859464565fb`
+SHA-256: `566e7712734f4166a2cdcc6263d075955a458a4a8cc3222da320f583d6aa6b7c`
 
-The app checks GitHub for a new release on launch. When one exists, the APK downloads inside the app and the Android installer opens at once, so the update starts from the app itself.
+The app checks GitHub for a new release on launch. When one exists, the APK downloads inside the app and the Android installer opens at once, so the update starts from the app itself. If Android asks for permission to install unknown apps, allow it and come back to the app: the installer opens again by itself.
 
 ## Legal use only
 

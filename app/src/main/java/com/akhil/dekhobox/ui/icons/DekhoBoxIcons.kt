@@ -32,8 +32,11 @@ object DekhoBoxIcons {
 
     val Home: NavIconSet by lazy { NavIconSet(homeOutlined, homeFilled) }
     val Search: NavIconSet by lazy { NavIconSet(searchOutlined, searchFilled) }
+    val Anime: NavIconSet by lazy { NavIconSet(animeOutlined, animeFilled) }
     val Library: NavIconSet by lazy { NavIconSet(libraryOutlined, libraryFilled) }
     val Profile: NavIconSet by lazy { NavIconSet(profileOutlined, profileFilled) }
+
+    // --------------------------------------------------------------- Anime
 
     // ---------------------------------------------------------------- Home
 
@@ -168,6 +171,38 @@ object DekhoBoxIcons {
                 shouldersPath()
                 close()
             }
+        }
+    }
+
+    private fun PathBuilder.playTriangle() {
+        moveTo(10.2f, 8.4f)
+        lineTo(16.4f, 12f)
+        lineTo(10.2f, 15.6f)
+        close()
+    }
+
+    private val animeOutlined by lazy {
+        icon("AnimeOutlined") {
+            stroked {
+                circle(12f, 12f, 8.6f)
+                playTriangle()
+            }
+        }
+    }
+
+    private val animeFilled by lazy {
+        icon("AnimeFilled") {
+            path(
+                fill = SolidColor(Color.Black),
+                pathFillType = PathFillType.EvenOdd,
+                pathBuilder = {
+                    circle(12f, 12f, 9f)
+                    moveTo(10f, 7.9f)
+                    lineTo(17.1f, 12f)
+                    lineTo(10f, 16.1f)
+                    close()
+                },
+            )
         }
     }
 

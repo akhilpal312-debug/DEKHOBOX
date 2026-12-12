@@ -1,5 +1,16 @@
 # Changelog
 
+## DEKHO BOX 1.3.0
+
+Navigation and update release. Install over 1.2.0; the signing key is the same.
+
+- Bottom bar now has five tabs: Home, Search, Anime, Library and Profile. Search moves to the second slot, the new Anime tab takes the store slot, and Profile takes the last slot.
+- New Anime tab: it lists the anime catalogue and opens details in one tap.
+- Home banner is a wide 16:9 banner again, and it scrolls to the next item by itself.
+- Top 10 now sits in the middle of the Home rows.
+- "May you like" shows two posters at a time and scrolls sideways.
+- Update install fix: after you allow "Install unknown apps" in Settings and come back, the installer opens by itself. You do not need to tap install again.
+
 ## DEKHO BOX 1.2.0
 
 Home redesign and in-app update release. Install over 1.1.0; the signing key is the same.

@@ -1,5 +1,13 @@
 # Changelog
 
+## DEKHO BOX 1.2.0
+
+Home redesign and in-app update release. Install over 1.1.0; the signing key is the same.
+
+- New Home layout: category pills on top, a large centred poster card with dimmed neighbours, title, meta line and rating capsule below it, and a two-column "May you like" poster grid.
+- Home header: user profile on the left, 𝔇𝔢𝔨𝔬𝔟𝔬𝔵 wordmark in the centre, notification bell on the right. The bell shows an accent dot when an update is available and opens the update sheet.
+- Update install now runs inside the app: the release APK downloads in the background and the Android installer opens automatically, so there is no trip to the browser.
+
 ## DEKHO BOX 1.1.0
 
 UI refresh release. Install over 1.0.0; the signing key is the same.

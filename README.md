@@ -4,7 +4,7 @@
 
 - Developer: **Akhil Pal**
 - Android package ID: `com.akhil.dekhobox`
-- Version: 1.1.0 (versionCode 2)
+- Version: 1.2.0 (versionCode 3)
 
 ## What it does
 
@@ -33,9 +33,11 @@ See [docs/BUILD.md](docs/BUILD.md). Release signing is described in [docs/RELEAS
 
 ## Download
 
-Signed release APK: [DEKHO-BOX-1.1.0-release.apk](dist/DEKHO-BOX-1.1.0-release.apk) (51 MB).
+Signed release APK: [DEKHO-BOX-1.2.0-release.apk](dist/DEKHO-BOX-1.2.0-release.apk) (51 MB).
 
-SHA-256: `36c228c7d54591aa1a099ab006baca4c58add40b6ab9c19311ecb05f895f6cd9`
+SHA-256: `56ad7672385bebf7077f900080011be355a446e8711559c360780859464565fb`
+
+The app checks GitHub for a new release on launch. When one exists, the APK downloads inside the app and the Android installer opens at once, so the update starts from the app itself.
 
 ## Legal use only
 

@@ -78,4 +78,4 @@ local.properties
 !docs/
 !docs/**
 dist/*
-!dist/DEKHO-BOX-1.1.0-release.apk
+!dist/DEKHO-BOX-1.2.0-release.apk

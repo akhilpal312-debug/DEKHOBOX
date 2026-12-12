@@ -455,17 +455,24 @@ fun HomeScreen(
                             maxRowsToFilter = 3
                         )
                     }
+                    // First rich row feeds the "May you like" two-column grid.
+                    val likeRow = remember(contentRowsForTab) {
+                        contentRowsForTab.firstOrNull { it.items.size >= 4 }
+                    }
+                    val remainingRows = remember(contentRowsForTab, likeRow) {
+                        if (likeRow != null) {
+                            contentRowsForTab.filter { it.title != likeRow.title }
+                        } else {
+                            contentRowsForTab
+                        }
+                    }
 
                     Box(
                         modifier = Modifier.fillMaxSize()
                     ) {
 
                         val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-                        val lazyTopPadding = if (state.heroItems.isEmpty()) {
-                            statusBarTop + Dimens.spacing56 + Dimens.spacing16
-                        } else {
-                            0.dp
-                        }
+                        val lazyTopPadding = statusBarTop + Dimens.spacing56 + Dimens.spacing16
 
                         @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
                         androidx.compose.runtime.CompositionLocalProvider(
@@ -478,48 +485,39 @@ fun HomeScreen(
                                     .fillMaxSize()
                                     .then(heroStretchModifier)
                             ) {
-                            // 1. Apple TV Style Hero Carousel
-                            if (state.heroItems.isNotEmpty()) {
-                                item(key = "hero_carousel", contentType = "hero") {
-                                    HeroCarousel(
-                                        items = state.heroItems,
-                                        pagerState = pagerState,
-                                        bookmarkedIds = bookmarkedIds,
-                                        playbackMap = playbackHistoryMap,
-                                        onPlayClick = { item, history ->
-                                            if (onPlayHero != null) {
-                                                onPlayHero(item, history)
-                                            } else if (history != null && onContinueWatchingClick != null) {
-                                                onContinueWatchingClick(history)
-                                            } else {
-                                                onMediaClick(item)
-                                            }
-                                        },
-                                        onDetailsClick = { onMediaClick(it) },
-                                        onBookmarkClick = { watchlistSheetMedia = it },
-                                        isOffScreen = isHeroOffScreen || isIgnitionActive,
-                                        isFeedScrolling = { isFeedScrolling },
-                                        playFocusRequester = heroPlayFocusRequester,
-                                        stretchPx = { heroStretchState.stretchPx },
-                                        scrollOffsetPx = { heroScrollOffsetPx }
-                                    )
-                                }
-                            }
-
-                            // 2. Category Snap Wheel Selector
+                            // 1. Category pills (filter tabs)
                             if (state.availableTabs.size > 1) {
-                                item(key = "category_tabs", contentType = "snap_wheel") {
-                                    SnapWheelSelector(
+                                item(key = "category_tabs", contentType = "pills") {
+                                    HomeCategoryPills(
                                         options = state.availableTabs.map { it.label },
                                         selectedIndex = currentTabIndex,
                                         onSelected = { index ->
                                             if (index in state.availableTabs.indices) {
                                                 viewModel.selectTab(state.availableTabs[index])
                                             }
-                                        },
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(vertical = Dimens.spacing8)
+                                        }
+                                    )
+                                }
+                            }
+
+                            // 2. Centred poster hero (reference Home layout)
+                            if (state.heroItems.isNotEmpty()) {
+                                item(key = "hero_carousel", contentType = "hero") {
+                                    PosterHeroPager(
+                                        items = state.heroItems,
+                                        pagerState = pagerState,
+                                        onItemClick = { onMediaClick(it) }
+                                    )
+                                }
+                            }
+
+                            // 2.5 "May you like" two-column poster grid
+                            if (likeRow != null) {
+                                item(key = "may_you_like", contentType = "poster_grid") {
+                                    PosterGridSection(
+                                        title = "May you like",
+                                        items = likeRow.items.take(8),
+                                        onItemClick = { onMediaClick(it) }
                                     )
                                 }
                             }
@@ -689,7 +687,7 @@ fun HomeScreen(
 
                             // 5. Multi-Category Content Rows (Progressively Loaded & Virtualized)
                             itemsIndexed(
-                                items = contentRowsForTab,
+                                items = remainingRows,
                                 key = { _, row -> "stremio_${row.title}_${row.subtitle.orEmpty()}_${row.eyebrow.orEmpty()}" },
                                 contentType = { _, _ -> "catalog_row" }
                             ) { index, row ->

@@ -263,6 +263,13 @@ class AppUpdateManager private constructor(private val context: Context) {
             }
         }
 
+        // Fallback: when the release carries no .apk asset, use the APK stored in the repo's dist/ folder,
+        // so the app can still download and install the update from inside the app.
+        if (apkDownloadUrl.isNullOrBlank() && versionName.isNotBlank()) {
+            apkDownloadUrl = "https://github.com/${AppUpdateConfig.GITHUB_OWNER}/${AppUpdateConfig.GITHUB_REPO}" +
+                "/raw/main/dist/DEKHO-BOX-$versionName-release.apk"
+        }
+
         return ReleaseInfo(
             tagName = tagName,
             versionName = versionName,
@@ -316,6 +323,7 @@ class AppUpdateManager private constructor(private val context: Context) {
                 client.newCall(request).execute().use { response ->
                     if (!response.isSuccessful) {
                         _downloadState.value = ApkDownloadState.Error("HTTP download error: ${response.code}")
+                        withContext(Dispatchers.Main) { openInBrowser(release.htmlUrl) }
                         return@launch
                     }
 

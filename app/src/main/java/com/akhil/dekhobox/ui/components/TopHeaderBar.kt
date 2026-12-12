@@ -19,8 +19,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -90,6 +93,8 @@ import com.akhil.dekhobox.ui.theme.rememberWindowDimensions
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
+
+private val NotificationsIcon = Icons.Outlined.Notifications
 
 /**
  * Shared Top Header Bar surface implementing DekhoBox's canonical Home Header design tokens:
@@ -337,6 +342,7 @@ fun TopHeaderBar(
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
+    val snackbarController = LocalSnackbarController.current
     val profileManager = remember { com.akhil.dekhobox.data.profile.ProfileManager.getInstance(context) }
     val activeProfile by profileManager.activeProfile.collectAsState()
     var showProfileSheet by remember { mutableStateOf(false) }
@@ -375,90 +381,28 @@ fun TopHeaderBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(
-                text = "\uD835\uDD07\uD835\uDD22\uD835\uDD28\uD835\uDD2C\uD835\uDD1F\uD835\uDD2C\uD835\uDD35",
-                style = AppTypography.wordmark.copy(
-                    fontFamily = DekhoBoxWordmarkFontFamily,
-                    fontSize = 26.sp,
-                    letterSpacing = 0.sp
-                ),
-                color = Color.White,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .weight(1f, fill = false)
-                    .onGloballyPositioned { coords ->
-                        val pos = coords.positionInRoot()
-                        AppLaunchCoordinator.reportWordmarkTarget(pos)
-                    }
-                    .graphicsLayer {
-                        val hp = headerRevealAnim.value
-                        alpha = hp
-                        translationY = if (!reduceMotion && hp < 0.999f) {
-                            (1f - hp) * with(density) { -3.dp.toPx() }
-                        } else {
-                            0f
-                        }
-                    }
-            )
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Dimens.spacing8),
-                modifier = if (isIgnitionActive && !reduceMotion) {
-                    Modifier.graphicsLayer {
-                        val hp = headerRevealAnim.value
-                        alpha = hp
-                        translationY = if (hp < 0.999f) {
-                            (1f - hp) * with(density) { -3.dp.toPx() }
-                        } else {
-                            0f
-                        }
-                    }
-                } else {
-                    Modifier
-                }
-            ) {
-                if (hasUpdateAvailable && onUpdateBadgeClick != null) {
-                    HeaderGlassActionButton(
-                        onClickLabel = "Update available",
-                        onClick = onUpdateBadgeClick,
-                        floatingOverArtwork = isButtonsFloatingOverArtwork,
-                        hazeState = hazeState,
-                        isAmoled = isAmoled,
-                        reduceMotion = reduceMotion
-                    ) { pressProgress ->
-                        Icon(
-                            imageVector = LucideIcons.Download,
-                            contentDescription = "Update available",
-                            tint = Color.White,
-                            modifier = Modifier
-                                .size(Dimens.iconS)
-                                .liquidButtonIconMotion(
-                                    pressProgress = pressProgress,
-                                    nudgeY = 2.dp,
-                                    scaleBoost = 0.16f,
-                                    reduceMotion = reduceMotion
-                                )
-                        )
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .padding(top = Dimens.spacing8, end = Dimens.spacing8)
-                                .size(6.dp)
-                                .clip(CircleShape)
-                                .background(Color.White)
-                        )
+            val headerEntitlements = com.akhil.dekhobox.data.gifts.LocalEntitlements.current
+            val hasCollectorLook = (activeProfile.avatarId.startsWith("gift:") &&
+                headerEntitlements.hasCosmetic(com.akhil.dekhobox.core.gifts.CosmeticSlot.AVATAR_PRESET, activeProfile.avatarId)) ||
+                (activeProfile.equippedPixelBannerKey()?.let { key ->
+                    headerEntitlements.hasCosmetic(com.akhil.dekhobox.core.gifts.CosmeticSlot.PIXEL_BANNER, key)
+                } == true)
+            val headerButtonsModifier = if (isIgnitionActive && !reduceMotion) {
+                Modifier.graphicsLayer {
+                    val hp = headerRevealAnim.value
+                    alpha = hp
+                    translationY = if (hp < 0.999f) {
+                        (1f - hp) * with(density) { -3.dp.toPx() }
+                    } else {
+                        0f
                     }
                 }
+            } else {
+                Modifier
+            }
 
-                val headerEntitlements = com.akhil.dekhobox.data.gifts.LocalEntitlements.current
-                val hasCollectorLook = (activeProfile.avatarId.startsWith("gift:") &&
-                    headerEntitlements.hasCosmetic(com.akhil.dekhobox.core.gifts.CosmeticSlot.AVATAR_PRESET, activeProfile.avatarId)) ||
-                    (activeProfile.equippedPixelBannerKey()?.let { key ->
-                        headerEntitlements.hasCosmetic(com.akhil.dekhobox.core.gifts.CosmeticSlot.PIXEL_BANNER, key)
-                    } == true)
-
+            // Left: user profile
+            Box(modifier = headerButtonsModifier) {
                 HeaderGlassActionButton(
                     onClickLabel = "Profile: ${activeProfile.name}",
                     onClick = { showProfileSheet = true },
@@ -483,6 +427,77 @@ fun TopHeaderBar(
                         borderWidth = if (hasCollectorLook) 1.25.dp else 0.dp,
                         contentDescription = "Profile: ${activeProfile.name}"
                     )
+                }
+            }
+
+            // Centre: brand wordmark
+            Text(
+                text = "\uD835\uDD07\uD835\uDD22\uD835\uDD28\uD835\uDD2C\uD835\uDD1F\uD835\uDD2C\uD835\uDD35",
+                style = AppTypography.wordmark.copy(
+                    fontFamily = DekhoBoxWordmarkFontFamily,
+                    fontSize = 26.sp,
+                    letterSpacing = 0.sp
+                ),
+                color = Color.White,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .weight(1f)
+                    .onGloballyPositioned { coords ->
+                        val pos = coords.positionInRoot()
+                        AppLaunchCoordinator.reportWordmarkTarget(pos)
+                    }
+                    .graphicsLayer {
+                        val hp = headerRevealAnim.value
+                        alpha = hp
+                        translationY = if (!reduceMotion && hp < 0.999f) {
+                            (1f - hp) * with(density) { -3.dp.toPx() }
+                        } else {
+                            0f
+                        }
+                    }
+            )
+
+            // Right: notifications bell (dot = update available)
+            Box(modifier = headerButtonsModifier) {
+                HeaderGlassActionButton(
+                    onClickLabel = "Notifications",
+                    onClick = {
+                        if (hasUpdateAvailable && onUpdateBadgeClick != null) {
+                            onUpdateBadgeClick()
+                        } else {
+                            snackbarController.show("No new notifications")
+                        }
+                    },
+                    floatingOverArtwork = isButtonsFloatingOverArtwork,
+                    hazeState = hazeState,
+                    isAmoled = isAmoled,
+                    reduceMotion = reduceMotion
+                ) { pressProgress ->
+                    Icon(
+                        imageVector = NotificationsIcon,
+                        contentDescription = "Notifications",
+                        tint = Color.White,
+                        modifier = Modifier
+                            .size(Dimens.iconS)
+                            .liquidButtonIconMotion(
+                                pressProgress = pressProgress,
+                                nudgeY = 2.dp,
+                                scaleBoost = 0.16f,
+                                reduceMotion = reduceMotion
+                            )
+                    )
+                    if (hasUpdateAvailable) {
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(top = Dimens.spacing8, end = Dimens.spacing8)
+                                .size(7.dp)
+                                .clip(CircleShape)
+                                .background(com.akhil.dekhobox.ui.theme.Accent)
+                        )
+                    }
                 }
             }
         }

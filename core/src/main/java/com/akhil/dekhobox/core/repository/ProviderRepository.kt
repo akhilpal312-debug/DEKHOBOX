@@ -502,6 +502,26 @@ open class ProviderRepository(
             }
         }
 
+        // Native metadata-only providers own their detail pages. Their catalogs use custom ids
+        // (for example "movebox:<slug>"), so they must be resolved before the custom-id fallback.
+        val metadataPlugin = (targetName ?: mediaItem.provider)
+            ?.takeIf { it.isNotBlank() }
+            ?.let { registry.getPlugin(it) }
+            ?.takeIf { it.providesMetadataDetails }
+        if (metadataPlugin != null) {
+            val nativeDetail = runCatching { metadataPlugin.getDetails(mediaItem) }.getOrNull()
+            if (nativeDetail != null) {
+                return@withContext nativeDetail.copy(
+                    url = nativeDetail.url.ifBlank { mediaItem.url },
+                    posterUrl = nativeDetail.posterUrl ?: mediaItem.posterUrl,
+                    backdropUrl = nativeDetail.backdropUrl ?: mediaItem.backdropUrl,
+                    year = nativeDetail.year ?: mediaItem.year,
+                    rating = nativeDetail.rating ?: mediaItem.rating,
+                    genres = if (nativeDetail.genres.isNotEmpty()) nativeDetail.genres else mediaItem.genres
+                )
+            }
+        }
+
         val isCustomId = isCustomStremioAddonId(mediaItem.id)
         val isLiveOrCustom = mediaItem.type == MediaType.LIVE_TV || isCustomId
 

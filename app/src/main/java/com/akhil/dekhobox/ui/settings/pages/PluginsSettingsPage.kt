@@ -934,6 +934,69 @@ fun PluginsSettingsPage(
                                 }
                             }
 
+                            // Section: RECOMMENDED METADATA ADDON
+                            item {
+                                val moveboxUrl = com.akhil.dekhobox.core.addons.AddonRepository.MOVEBOX_MANIFEST_URL
+                                val moveboxInstalled = addonsUiState.addons.any {
+                                    it.manifestUrl.trim().equals(moveboxUrl, ignoreCase = true)
+                                }
+                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    Text(
+                                        text = "RECOMMENDED",
+                                        style = TextStyle(
+                                            color = PluginsGlassTokens.TextTertiary,
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Medium,
+                                            letterSpacing = 1.1.sp
+                                        )
+                                    )
+                                    Text(
+                                        text = "Movebox Metadata adds Movies, Series and Anime catalogs, search results and detail pages. It is metadata only: it has no streams and no downloads.",
+                                        style = TextStyle(
+                                            color = PluginsGlassTokens.TextSecondary,
+                                            fontSize = 12.sp
+                                        )
+                                    )
+                                    if (moveboxInstalled) {
+                                        Text(
+                                            text = "Movebox Metadata is installed",
+                                            style = TextStyle(
+                                                color = PluginsGlassTokens.TextTertiary,
+                                                fontSize = 12.sp
+                                            )
+                                        )
+                                    } else {
+                                        PluginsInstallButton(
+                                            state = if (statusDialogState is StatusDialogState.Installing) InstallButtonState.BUSY else InstallButtonState.READY,
+                                            label = "Install Movebox addon",
+                                            onClick = {
+                                                try { haptic.performHapticFeedback(HapticFeedbackType.LongPress) } catch (_: Exception) {}
+                                                statusDialogState = StatusDialogState.Installing
+                                                viewModel.installAddon(moveboxUrl) { success, msg ->
+                                                    statusDialogState = if (success) {
+                                                        StatusDialogState.Success(msg ?: "Movebox Metadata")
+                                                    } else {
+                                                        StatusDialogState.Error(
+                                                            message = msg ?: "Failed to install addon",
+                                                            onRetry = {
+                                                                statusDialogState = StatusDialogState.Installing
+                                                                viewModel.installAddon(moveboxUrl) { s, m ->
+                                                                    statusDialogState = if (s) {
+                                                                        StatusDialogState.Success(m ?: "Movebox Metadata")
+                                                                    } else {
+                                                                        StatusDialogState.Error(m ?: "Failed to install addon")
+                                                                    }
+                                                                }
+                                                            }
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                        )
+                                    }
+                                }
+                            }
+
                             // Stream Source Policy: Allow / Disable P2P Torrent Streams
                             item {
                                 P2pStreamPreferenceCard(

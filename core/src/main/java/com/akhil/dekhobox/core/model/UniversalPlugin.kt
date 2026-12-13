@@ -10,6 +10,13 @@ interface UniversalPlugin {
     val isSearchGlobalOnly: Boolean get() = false
 
     /**
+     * True for native providers that only supply metadata (catalogs, search and details).
+     * Such providers never resolve streams, and their detail lookups must not be replaced by
+     * the generic custom-id or TMDB fallbacks of ProviderRepository.
+     */
+    val providesMetadataDetails: Boolean get() = false
+
+    /**
      * Optional lifecycle initialization hook providing access to Host API capabilities
      * such as the headless BrowserResolver, TMDB bridge, and network clients.
      */

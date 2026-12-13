@@ -4,12 +4,13 @@
 
 - Developer: **Akhil Pal**
 - Android package ID: `com.akhil.dekhobox`
-- Version: 1.3.1 (versionCode 5)
+- Version: 1.4.0 (versionCode 6)
 
 ## What it does
 
 - Browse and search movies, series and anime
 - Instant search across every enabled provider and addon while you type
+- Built-in Movebox metadata provider for movies, series and anime (catalogs, search, details; no streams)
 - Five-tab bottom bar: Home, Search, Anime, Library and Profile
 - Free profile scenes, avatars and banners in the profile studio
 - Details with cast, ratings, trailer and episodes
@@ -36,9 +37,9 @@ See [docs/BUILD.md](docs/BUILD.md). Release signing is described in [docs/RELEAS
 
 ## Download
 
-Signed release APK: [DEKHO-BOX-1.3.1-release.apk](dist/DEKHO-BOX-1.3.1-release.apk).
+Signed release APK: [DEKHO-BOX-1.4.0-release.apk](dist/DEKHO-BOX-1.4.0-release.apk).
 
-SHA-256: `361ebcb7c3b6cdb80208f004c8f7ac7ca12440374db8953837ae7239dc32d197`
+SHA-256: `71afbb016308f3e78fd772ec1760d2dcf0ad1556e06c4db5dcb6e6d13147ff32`
 
 The app checks GitHub for a new release on launch. When one exists, the APK downloads inside the app and the Android installer opens at once, so the update starts from the app itself. If Android asks for permission to install unknown apps, allow it and come back to the app: the installer opens again by itself.
 

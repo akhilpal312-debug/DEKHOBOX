@@ -220,6 +220,8 @@ class AddonRepository private constructor(private val context: Context) {
 
     companion object {
         const val DEFAULT_CATALOG_MANIFEST_URL = "https://catalog.nuvio.tv/manifest.json"
+        /** Metadata-only Movebox service, offered as a one-tap recommended addon in settings. */
+        const val MOVEBOX_MANIFEST_URL = "https://movebox-metadata-provider.vercel.app/manifest.json"
         const val DEFAULT_OPENSUBTITLES_MANIFEST_URL = "https://opensubtitles-v3.strem.io/manifest.json"
 
         fun normalizeAddonUrl(url: String): String {

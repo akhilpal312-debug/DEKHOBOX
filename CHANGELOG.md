@@ -1,5 +1,17 @@
 # Changelog
 
+## DEKHO BOX 1.4.0
+
+Movebox metadata provider release. Install over 1.3.1; the signing key is the same.
+
+- New built-in "Movebox Metadata" provider. It adds catalogs, search results and detail pages for movies, series and anime from the Movebox metadata service. It is metadata only: it never returns streams, downloads or DRM keys.
+- Search now includes Movebox results with the other providers, and the provider chip filter can show only Movebox.
+- New "Recommended" card in Settings, Plugins, Stremio Addons, with one tap to install the Movebox Stremio addon URL. Once installed, its catalogs appear on Home and Anime through the existing addon system.
+- Provider responses are cached in memory for 5 minutes, so Home, search and detail screens do not repeat the same request.
+- A slow or offline Movebox service now returns empty results instead of an error, and cannot block the other providers.
+- Detail lookups now ask a native metadata provider before the generic custom-id fallback, so Movebox detail pages show the real title, synopsis, genres, poster and backdrop.
+- Movebox page titles are cleaned: the site's "Watch ... Streaming Online on Movebox" wrapper is removed.
+
 ## DEKHO BOX 1.3.1
 
 Search, Home and profile customization release. Install over 1.3.0; the signing key is the same.

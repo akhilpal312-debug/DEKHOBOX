@@ -67,6 +67,17 @@ class DekhoBoxApp : Application(), SingletonImageLoader.Factory {
                 com.akhil.dekhobox.core.addons.AddonRepository.getInstance(this@DekhoBoxApp).initialize()
             } catch (_: Exception) {}
 
+            // Register the built-in metadata-only Movebox provider (no streams, no downloads).
+            try {
+                PluginRegistry.Default.registerPlugin(
+                    com.akhil.dekhobox.core.providers.movebox.MoveboxMetadataProvider(
+                        client = DohDns.metadataClient
+                    )
+                )
+            } catch (e: Exception) {
+                android.util.Log.w("DekhoBoxApp", "Movebox provider registration failed: ${e.message}")
+            }
+
             try {
                 val savedProvider = PreferencesRepository.getInstance(this@DekhoBoxApp).activeProvider.first()
                 if (savedProvider.isNotBlank()) {

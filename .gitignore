@@ -80,3 +80,4 @@ local.properties
 dist/*
 !dist/DEKHO-BOX-1.2.0-release.apk
 !dist/DEKHO-BOX-1.3.0-release.apk
+!dist/DEKHO-BOX-1.3.1-release.apk

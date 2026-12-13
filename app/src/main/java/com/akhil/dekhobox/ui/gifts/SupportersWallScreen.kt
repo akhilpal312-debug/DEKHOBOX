@@ -255,49 +255,6 @@ fun SupportersWallScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    if (CoreBuildConfig.IS_SIDELOAD_BUILD) {
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(46.dp)
-                                .adaptiveGlassPressable(
-                                    liquidSwellScale = 1.03f,
-                                    frostedScaleDown = DekhoBoxMotionTokens.PressScaleLarge,
-                                    role = Role.Button,
-                                    onClickLabel = "Support on Buy Me a Coffee",
-                                    onClick = ::openSupportLink,
-                                )
-                                .clip(ShapeFull)
-                                .background(if (isLiquidGlass) Color.White.copy(alpha = 0.96f) else Color.White)
-                                .padding(horizontal = 14.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Coffee,
-                                    contentDescription = null,
-                                    tint = DekhoBoxColors.TextDark,
-                                    modifier = Modifier.size(15.dp),
-                                )
-                                Text(
-                                    text = "Buy Me a Coffee",
-                                    style = AppGlassTypography.primaryButton.copy(fontSize = 13.sp),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                Icon(
-                                    imageVector = Icons.Outlined.OpenInNew,
-                                    contentDescription = null,
-                                    tint = DekhoBoxColors.TextDark.copy(alpha = 0.72f),
-                                    modifier = Modifier.size(12.dp),
-                                )
-                            }
-                        }
-                    }
-
                     if (onOpenGiftBox != null) {
                         val giftPressState = rememberLiquidPressState()
                         val giftPressProgress = animateLiquidPressProgress(

@@ -258,7 +258,8 @@ private fun TopTenRankCardPosterTinted(
     onLongClick: (() -> Unit)? = null
 ) {
     val scaleMode = LocalCardScaleMode.current
-    val posterWidth = CardDimensions.verticalWidth(scaleMode)
+    // Top 10 posters stay a little larger than normal cards so the rail reads as premium.
+    val posterWidth = CardDimensions.verticalWidth(scaleMode) * 1.12f
     val posterHeight = posterWidth / Dimens.posterAspectRatio
 
     val isTwoDigit = rank >= 10

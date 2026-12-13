@@ -1,5 +1,18 @@
 # Changelog
 
+## DEKHO BOX 1.3.1
+
+Search, Home and profile customization release. Install over 1.3.0; the signing key is the same.
+
+- Instant search: results now start while you type, after a 200 ms pause. You no longer need to press Enter or tap the search button.
+- Search looks in all enabled providers and addons at the same time, shows results as each one answers, and drops answers for an old query when the text changes.
+- Repeated searches in the same session answer from a small in-memory cache.
+- Every result row now shows the provider that supplied it, and provider chips filter the list when more than one provider has results.
+- "May you like" now uses normal 2:3 poster cards (132 dp wide) instead of two full-width cards.
+- New blurred hero background: the artwork of the poster page that is on screen now sits behind the Home feed, and it changes with the banner.
+- All bundled profile scenes, avatars and banners are free. The Buy Me a Coffee buttons, receipt claim rows and support rows are removed.
+- Profile studio has a "Customize Profile" section with a Reset button next to the live preview.
+
 ## DEKHO BOX 1.3.0
 
 Navigation and update release. Install over 1.2.0; the signing key is the same.

@@ -112,6 +112,15 @@ class SearchViewModel(
 
     private var searchJob: Job? = null
 
+    /** In-session cache of finished searches, newest last. */
+    private val searchCache = LinkedHashMap<String, List<MediaItem>>()
+
+    companion object {
+        /** Short delay that keeps typing fast and still skips one-word-ahead requests. */
+        const val INSTANT_SEARCH_DEBOUNCE_MS = 200L
+        private const val SEARCH_CACHE_SIZE = 20
+    }
+
     init {
         loadTrending()
     }
@@ -266,6 +275,13 @@ class SearchViewModel(
         } else {
             _localMatches.value = emptyList()
         }
+
+        // Instant typing search: run the live provider search without waiting for Enter.
+        if (clean.length >= 2) {
+            _submittedQuery.value = clean
+            isResultsActive.value = true
+            searchJob = launchGlobalSearch(query = clean, debounceMs = INSTANT_SEARCH_DEBOUNCE_MS)
+        }
     }
 
     private fun launchGlobalSearch(query: String, debounceMs: Long): Job = viewModelScope.launch {
@@ -276,11 +292,20 @@ class SearchViewModel(
         if (debounceMs > 0L) {
             delay(debounceMs)
         }
+        // A newer query arrived while we waited: drop this run without touching the UI.
+        if (currentQuery.value.trim() != query) return@launch
+        val cached = searchCache[query]?.takeIf { it.isNotEmpty() }
+        if (cached != null) {
+            _uiState.value = SearchUiState.Results(query, cached)
+            isRefining.value = false
+            return@launch
+        }
         if (!hasExistingResults && _uiState.value !is SearchUiState.Results) {
             _uiState.value = SearchUiState.Searching
         }
         try {
             repository.searchGlobalProgressive(query).collect { snapshot ->
+                if (currentQuery.value.trim() != query) return@collect
                 isRefining.value = snapshot.isRefining
                 when {
                     snapshot.items.isNotEmpty() -> {
@@ -289,6 +314,9 @@ class SearchViewModel(
                     !snapshot.isRefining -> {
                         _uiState.value = SearchUiState.Empty(query)
                     }
+                }
+                if (!snapshot.isRefining) {
+                    rememberSearchResult(query, snapshot.items)
                 }
             }
         } catch (e: Exception) {
@@ -299,6 +327,17 @@ class SearchViewModel(
                 error = e.toUserError(),
                 message = ""
             )
+        }
+    }
+
+    /** Keeps finished searches of this session, so a repeated query answers at once. */
+    private fun rememberSearchResult(query: String, items: List<MediaItem>) {
+        if (items.isEmpty()) return
+        searchCache.remove(query)
+        searchCache[query] = items
+        while (searchCache.size > SEARCH_CACHE_SIZE) {
+            val oldest = searchCache.keys.firstOrNull() ?: break
+            searchCache.remove(oldest)
         }
     }
 

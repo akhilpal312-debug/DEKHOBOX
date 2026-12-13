@@ -960,77 +960,6 @@ fun GiftBoxScreen(
                     onRedeemClick = ::submitCodeRedemption,
                 )
 
-                if (CoreBuildConfig.IS_SIDELOAD_BUILD) {
-                    Spacer(modifier = Modifier.height(4.dp))
-                    HairlineDivider()
-                    UtilityActionRow(
-                        title = "Link or shift a Buy Me a Coffee receipt",
-                        trailing = {
-                            Icon(
-                                imageVector = Icons.Outlined.ChevronRight,
-                                contentDescription = null,
-                                tint = DekhoBoxColors.TextWhite54,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        },
-                        onClick = { showBmacClaimDialog = true },
-                    )
-                    if (onOpenSupportersWall != null) {
-                        HairlineDivider()
-                        UtilityActionRow(
-                            title = "Supporters Wall",
-                            trailing = {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                ) {
-                                    if (supportersTotal > 0) {
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(ShapeFull)
-                                                .background(GoldAccent.copy(alpha = 0.14f))
-                                                .border(
-                                                    DekhoBoxGlassTokens.HairlineWidth,
-                                                    GoldAccent.copy(alpha = 0.40f),
-                                                    ShapeFull,
-                                                )
-                                                .padding(horizontal = 8.dp, vertical = 2.dp),
-                                        ) {
-                                            Text(
-                                                text = "$supportersTotal",
-                                                style = AppGlassTypography.caption.tabularNumbers().copy(
-                                                    fontSize = 11.sp,
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    color = GoldAccent,
-                                                ),
-                                            )
-                                        }
-                                    }
-                                    Icon(
-                                        imageVector = Icons.Outlined.ChevronRight,
-                                        contentDescription = null,
-                                        tint = DekhoBoxColors.TextWhite54,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                }
-                            },
-                            onClick = onOpenSupportersWall,
-                        )
-                    }
-                    HairlineDivider()
-                    UtilityActionRow(
-                        title = "Support DEKHO BOX on Buy Me a Coffee",
-                        trailing = {
-                            Icon(
-                                imageVector = Icons.Outlined.OpenInNew,
-                                contentDescription = null,
-                                tint = DekhoBoxColors.TextWhite54,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        },
-                        onClick = ::openBuyMeACoffee,
-                    )
-                }
             }
         } else {
             // STATE B — Non-Supporter Mode
@@ -1087,19 +1016,6 @@ fun GiftBoxScreen(
                         )
                     }
                 }
-                Spacer(modifier = Modifier.height(Dimens.spacing16))
-            }
-
-            // B2. Flagship Interactive Try-On & Persuasion Stage
-            if (CoreBuildConfig.IS_SIDELOAD_BUILD) {
-                SupporterCosmeticsPreviewCard(
-                    previewProfileName = activeProfile.name,
-                    supportersSummary = supportersSummary,
-                    onSupportClick = { openBuyMeACoffee() },
-                    onViewSupportersClick = onOpenSupportersWall,
-                    onClaimOrTransferClick = { showBmacClaimDialog = true },
-                    hazeState = hazeState,
-                )
                 Spacer(modifier = Modifier.height(Dimens.spacing16))
             }
 
@@ -1230,21 +1146,7 @@ fun GiftBoxScreen(
                     onRedeemClick = ::submitCodeRedemption,
                 )
 
-                if (CoreBuildConfig.IS_SIDELOAD_BUILD) {
-                    HairlineDivider()
-                    UtilityActionRow(
-                        title = "Already supported? Link or shift receipt",
-                        trailing = {
-                            Icon(
-                                imageVector = Icons.Outlined.ChevronRight,
-                                contentDescription = null,
-                                tint = DekhoBoxColors.TextWhite54,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        },
-                        onClick = { showBmacClaimDialog = true },
-                    )
-                }
+
             }
         }
 

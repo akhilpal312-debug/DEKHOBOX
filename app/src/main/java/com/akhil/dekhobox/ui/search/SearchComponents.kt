@@ -96,6 +96,7 @@ import com.akhil.dekhobox.ui.library.sanitizeTitle
 import com.akhil.dekhobox.ui.theme.AppFontFamily
 import com.akhil.dekhobox.ui.theme.AppGlassTypography
 import com.akhil.dekhobox.ui.theme.AppTypography
+import com.akhil.dekhobox.ui.theme.ShapeFull
 import com.akhil.dekhobox.ui.theme.Dimens
 import com.akhil.dekhobox.data.preferences.GlassStyle
 import com.akhil.dekhobox.ui.theme.DekhoBoxColors
@@ -698,7 +699,8 @@ fun TrendingRankedRow(
     val metadataText = listOfNotNull(
         typeLabel,
         item.year?.toString(),
-        item.quality?.takeIf { it.isNotBlank() }
+        item.quality?.takeIf { it.isNotBlank() },
+        item.provider?.takeIf { it.isNotBlank() }
     ).joinToString(" · ")
 
     Column(modifier = modifier.fillMaxWidth()) {
@@ -793,7 +795,8 @@ fun BestMatchResultRow(
     val metadata = listOfNotNull(
         typeLabel,
         item.year?.toString(),
-        item.quality?.takeIf { it.isNotBlank() }
+        item.quality?.takeIf { it.isNotBlank() },
+        item.provider?.takeIf { it.isNotBlank() }
     ).joinToString(" · ")
 
     val ratingNum = item.rating?.toFloatOrNull()?.let { String.format("%.1f", it) }
@@ -952,7 +955,8 @@ fun CompactResultRow(
     val metadata = listOfNotNull(
         typeLabel,
         item.year?.toString(),
-        item.quality?.takeIf { it.isNotBlank() }
+        item.quality?.takeIf { it.isNotBlank() },
+        item.provider?.takeIf { it.isNotBlank() }
     ).joinToString(" · ")
 
     val ratingNum = item.rating?.toFloatOrNull()?.let { String.format("%.1f", it) }
@@ -1219,5 +1223,47 @@ fun SearchGlassToast(
                 }
             }
         }
+    }
+}
+
+/**
+ * Small glass chip that narrows results to one provider.
+ * All providers are searched by default; the chips only filter what is shown.
+ */
+@Composable
+fun ProviderFilterChip(
+    label: String,
+    isSelected: Boolean,
+    hazeState: dev.chrisbanes.haze.HazeState,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .heightIn(min = Dimens.spacing32)
+            .searchGlassSurface(
+                shape = ShapeFull,
+                hazeState = hazeState,
+                isActive = isSelected
+            )
+            .tvFocusable(shape = ShapeFull)
+            .pressable(
+                role = Role.Button,
+                onClickLabel = "Show results from $label",
+                onClick = onClick
+            )
+            .padding(horizontal = Dimens.spacing12, vertical = Dimens.spacing4),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = AppTypography.bodySmall.copy(
+                fontSize = 12.sp,
+                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                color = if (isSelected) TextPrimary else SearchTokens.TextMuted
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }

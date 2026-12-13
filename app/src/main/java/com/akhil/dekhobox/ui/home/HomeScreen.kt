@@ -491,6 +491,13 @@ fun HomeScreen(
                         modifier = Modifier.fillMaxSize()
                     ) {
 
+                        // Blurred artwork of the active hero poster, behind the whole feed.
+                        HeroBackdrop(
+                            items = state.heroItems,
+                            pagerState = pagerState,
+                            modifier = Modifier.fillMaxSize()
+                        )
+
                         val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
                         val lazyTopPadding = statusBarTop + Dimens.spacing56 + Dimens.spacing16
 

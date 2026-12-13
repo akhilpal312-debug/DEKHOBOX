@@ -581,7 +581,31 @@ fun ProfileStudioSheet(
                                 }
                             }
 
-                            Spacer(modifier = Modifier.height(Dimens.spacing24))
+                            Spacer(modifier = Modifier.height(Dimens.spacing20))
+
+                            // Customize Profile: avatar, background scene and banner, all free.
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "Customize Profile",
+                                    style = AppGlassTypography.sectionLabel
+                                )
+                                ProfileGlassPill(
+                                    text = "Reset",
+                                    onClick = {
+                                        selectedAvatarId = initialAvatarId
+                                        selectedBannerKey = initialBannerKey
+                                        pendingTransferPrompt = null
+                                    },
+                                    visualHeight = Dimens.spacing32,
+                                    fontSize = 12
+                                )
+                            }
+
+                            Spacer(modifier = Modifier.height(Dimens.spacing12))
 
                             // 3. Structured Horizontal Avatar Rails & Pixel Scene Showcase Rail
                             val unlockedGiftAvatars = remember(entitlements) {

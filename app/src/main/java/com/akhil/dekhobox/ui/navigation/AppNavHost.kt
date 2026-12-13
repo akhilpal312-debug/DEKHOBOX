@@ -332,6 +332,17 @@ fun AppNavHost(
     val glassStyle by preferencesRepository.glassStyle.collectAsState(initial = com.akhil.dekhobox.data.preferences.GlassStyle.LIQUID)
     val giftManager = remember(context) { com.akhil.dekhobox.data.gifts.GiftManager.getInstance(context) }
     val giftEntitlements by giftManager.entitlements.collectAsState()
+    // Every bundled avatar, scene and banner is free in this build, so no cosmetic needs a payment.
+    val freeGiftEntitlements = remember(giftEntitlements) {
+        giftEntitlements
+            .copy(
+                unlockedFeatures = giftEntitlements.unlockedFeatures +
+                    com.akhil.dekhobox.core.gifts.EntitlementSnapshot.ALL_COSMETICS_ACCESS_FEATURE
+            )
+            .withBundledCatalogIfAllAccess(
+                com.akhil.dekhobox.data.gifts.PixelArtCatalog.allBundledCosmeticDescriptors()
+            )
+    }
     val pendingEquipPromptGrant by giftManager.pendingEquipPromptGrant.collectAsState()
 
     val windowDimensions = com.akhil.dekhobox.ui.theme.rememberWindowDimensions()
@@ -364,7 +375,7 @@ fun AppNavHost(
         com.akhil.dekhobox.ui.theme.LocalAmoledMode provides isAmoledMode,
         com.akhil.dekhobox.ui.theme.LocalUiBlurEnabled provides isUiBlurEnabled,
         com.akhil.dekhobox.ui.theme.LocalGlassStyle provides glassStyle,
-        com.akhil.dekhobox.data.gifts.LocalEntitlements provides giftEntitlements
+        com.akhil.dekhobox.data.gifts.LocalEntitlements provides freeGiftEntitlements
     ) {
         val profileManager = remember { com.akhil.dekhobox.data.profile.ProfileManager.getInstance(context) }
         val activeProfile by profileManager.activeProfile.collectAsState()

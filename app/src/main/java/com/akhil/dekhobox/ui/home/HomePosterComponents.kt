@@ -1,5 +1,6 @@
 package com.akhil.dekhobox.ui.home
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -30,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -267,7 +270,7 @@ fun PosterHeroPager(
 }
 
 /**
- * Two-column poster grid section ("May you like"), as in the reference Home layout.
+ * "May you like" rail: normal streaming-app poster cards (2:3), several on screen at once.
  */
 @Composable
 fun PosterGridSection(
@@ -287,40 +290,112 @@ fun PosterGridSection(
             fontFamily = AppFontFamily,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 12.dp)
         )
-        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            val cardWidth = (maxWidth - 40.dp - 14.dp) / 2
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 20.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                itemsIndexed(items = items.chunked(2), key = { _, pair -> pair.first().id }) { _, pair ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        pair.forEach { item ->
-                            Box(
-                                modifier = Modifier
-                                    .width(cardWidth)
-                                    .aspectRatio(0.72f)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .background(SurfaceLow)
-                                    .clickable(
-                                        role = Role.Button,
-                                        onClickLabel = "Open ${item.title}",
-                                        onClick = { onItemClick(item) }
-                                    )
-                            ) {
-                                AsyncImage(
-                                    model = item.posterUrl ?: item.backdropUrl,
-                                    contentDescription = item.title,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.fillMaxWidth().aspectRatio(0.72f)
-                                )
-                            }
-                        }
-                        if (pair.size == 1) {
-                            Spacer(modifier = Modifier.width(cardWidth))
-                        }
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            itemsIndexed(items = items, key = { _, item -> "grid_${item.id}_${item.provider ?: ""}" }) { _, item ->
+                Column(
+                    modifier = Modifier
+                        .width(132.dp)
+                        .clickable(
+                            role = Role.Button,
+                            onClickLabel = "Open ${item.title}",
+                            onClick = { onItemClick(item) }
+                        )
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(2f / 3f)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(SurfaceLow)
+                    ) {
+                        AsyncImage(
+                            model = item.posterUrl ?: item.backdropUrl,
+                            contentDescription = item.title,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = item.title,
+                        color = TextPrimary,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        fontFamily = AppFontFamily,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    val meta = listOfNotNull(
+                        item.year?.toString(),
+                        item.type.takeIf { it == MediaType.MOVIE }?.let { "Movie" }
+                            ?: item.type.takeIf { it == MediaType.TV_SERIES }?.let { "Series" }
+                            ?: item.type.takeIf { it == MediaType.ANIME }?.let { "Anime" }
+                    ).joinToString(" · ")
+                    if (meta.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = meta,
+                            color = TextTertiary,
+                            fontSize = 11.sp,
+                            fontFamily = AppFontFamily,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Cinematic hero backdrop: the artwork of the poster page that is active right now.
+ * Strong blur plus a dark gradient keeps the foreground text readable,
+ * and a crossfade avoids black frames while the next image decodes.
+ */
+@Composable
+fun HeroBackdrop(
+    items: List<MediaItem>,
+    pagerState: PagerState,
+    modifier: Modifier = Modifier
+) {
+    if (items.isEmpty()) return
+
+    val activeItem = items[pagerState.currentPage % items.size]
+    val activeArt = activeItem.backdropUrl ?: activeItem.posterUrl
+
+    Box(modifier = modifier) {
+        Crossfade(
+            targetState = activeArt,
+            animationSpec = tween(durationMillis = 450),
+            label = "heroBackdropCrossfade"
+        ) { art ->
+            Box(modifier = Modifier.fillMaxSize()) {
+                if (!art.isNullOrBlank()) {
+                    AsyncImage(
+                        model = art,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .blur(36.dp)
+                            .graphicsLayer { alpha = 0.55f }
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                0f to DekhoBoxColors.Background.copy(alpha = 0.35f),
+                                0.55f to DekhoBoxColors.Background.copy(alpha = 0.85f),
+                                1f to DekhoBoxColors.Background
+                            )
+                        )
+                )
             }
         }
     }

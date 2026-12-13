@@ -258,7 +258,44 @@ class SearchViewModelTest {
     }
 
     @Test
-    fun testOnQueryChangeDoesNotSearchOnlineUntilSubmitted() = runBlocking {
+    fun testOlderQueryResponseNeverReplacesNewerResults() = runBlocking {
+        val fakeRepo = object : com.akhil.dekhobox.core.repository.ProviderRepository(com.akhil.dekhobox.core.registry.PluginRegistry()) {
+            override fun searchGlobalProgressive(query: String): kotlinx.coroutines.flow.Flow<com.akhil.dekhobox.core.repository.GlobalSearchSnapshot> {
+                return kotlinx.coroutines.flow.flowOf(
+                    com.akhil.dekhobox.core.repository.GlobalSearchSnapshot(
+                        items = listOf(
+                            MediaItem(
+                                id = query,
+                                title = query,
+                                url = "tmdb://$query",
+                                posterUrl = null,
+                                type = MediaType.MOVIE
+                            )
+                        ),
+                        isRefining = false
+                    )
+                )
+            }
+        }
+
+        val vm = SearchViewModel(app, fakeRepo)
+        vm.onQueryChange("bat")
+        vm.onQueryChange("batman")
+
+        val deadline = System.currentTimeMillis() + 3000L
+        while ((vm.uiState.value as? SearchUiState.Results)?.query != "batman" && System.currentTimeMillis() < deadline) {
+            org.robolectric.shadows.ShadowLooper.runUiThreadTasksIncludingDelayedTasks()
+            kotlinx.coroutines.delay(20L)
+        }
+        org.robolectric.shadows.ShadowLooper.runUiThreadTasksIncludingDelayedTasks()
+
+        val state = vm.uiState.value as SearchUiState.Results
+        assertEquals("batman", state.query)
+        assertEquals("batman", state.items.single().title)
+    }
+
+    @Test
+    fun testOnQueryChangeSearchesOnlineWithoutSubmit() = runBlocking {
         val searchCalls = java.util.concurrent.atomic.AtomicInteger(0)
         val fakeRepo = object : com.akhil.dekhobox.core.repository.ProviderRepository(com.akhil.dekhobox.core.registry.PluginRegistry()) {
             override fun searchGlobalProgressive(query: String): kotlinx.coroutines.flow.Flow<com.akhil.dekhobox.core.repository.GlobalSearchSnapshot> {
@@ -288,19 +325,15 @@ class SearchViewModelTest {
         kotlinx.coroutines.delay(700L)
         org.robolectric.shadows.ShadowLooper.idleMainLooper()
 
-        assertEquals(0, searchCalls.get())
-        assertFalse(vm.isResultsActive.value)
-
-        vm.submitImmediateSearch("stranger")
-        val deadline = System.currentTimeMillis() + 2000L
+        val deadline = System.currentTimeMillis() + 3000L
         while (searchCalls.get() == 0 && System.currentTimeMillis() < deadline) {
-            org.robolectric.shadows.ShadowLooper.idleMainLooper()
+            org.robolectric.shadows.ShadowLooper.runUiThreadTasksIncludingDelayedTasks()
             kotlinx.coroutines.delay(20L)
         }
-        org.robolectric.shadows.ShadowLooper.idleMainLooper()
+        org.robolectric.shadows.ShadowLooper.runUiThreadTasksIncludingDelayedTasks()
 
         assertEquals(1, searchCalls.get())
-        assertTrue(vm.isResultsActive.value)
+        assertTrue("Results screen must open while typing", vm.isResultsActive.value)
         assertEquals("stranger", vm.submittedQuery.value)
     }
 

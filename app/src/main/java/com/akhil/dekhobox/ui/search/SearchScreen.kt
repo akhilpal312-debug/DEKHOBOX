@@ -847,8 +847,14 @@ fun SearchScreen(
 
                             // Compute filtered and sorted results
                             val rawResults = (uiState as? SearchUiState.Results)?.items ?: emptyList()
-                            val filteredResults = remember(rawResults, selectedType, selectedGenre, selectedYear, selectedSort, activeQuery) {
+                            val selectedProviderForResults by viewModel.selectedProviderFilter.collectAsState()
+                            val filteredResults = remember(rawResults, selectedType, selectedGenre, selectedYear, selectedSort, activeQuery, selectedProviderForResults) {
                                 var list = rawResults
+
+                                // Provider filter (all providers are always searched).
+                                if (!selectedProviderForResults.isNullOrBlank()) {
+                                    list = list.filter { it.provider.equals(selectedProviderForResults, ignoreCase = true) }
+                                }
 
                                 // Type filter
                                 if (selectedType != null) {
@@ -898,6 +904,12 @@ fun SearchScreen(
                                         list.sortedBy { it.title.lowercase() }
                                     }
                                 }
+                            }
+
+                            val resultProviders = remember(rawResults) {
+                                rawResults.mapNotNull { it.provider?.takeIf { name -> name.isNotBlank() } }
+                                    .distinct()
+                                    .sorted()
                             }
 
                             val listAlpha by animateFloatAsState(
@@ -1162,6 +1174,42 @@ fun SearchScreen(
 
                                         Spacer(modifier = Modifier.height(Dimens.spacing8))
                                         SearchHairlineDivider()
+                                    }
+                                }
+
+                                // Provider chips: every provider was searched; tapping one narrows the list.
+                                if (resultProviders.size > 1) {
+                                    item(key = "provider_filters") {
+                                        val selectedProvider by viewModel.selectedProviderFilter.collectAsState()
+                                        androidx.compose.foundation.lazy.LazyRow(
+                                            contentPadding = PaddingValues(vertical = 6.dp),
+                                            horizontalArrangement = Arrangement.spacedBy(Dimens.spacing8),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            item(key = "provider_all") {
+                                                ProviderFilterChip(
+                                                    label = "All providers",
+                                                    isSelected = selectedProvider == null,
+                                                    hazeState = searchHazeState,
+                                                    onClick = { viewModel.setProviderFilter(null) }
+                                                )
+                                            }
+                                            itemsIndexed(
+                                                items = resultProviders,
+                                                key = { _, name -> "provider_$name" }
+                                            ) { _, name ->
+                                                ProviderFilterChip(
+                                                    label = name,
+                                                    isSelected = selectedProvider == name,
+                                                    hazeState = searchHazeState,
+                                                    onClick = {
+                                                        viewModel.setProviderFilter(
+                                                            if (selectedProvider == name) null else name
+                                                        )
+                                                    }
+                                                )
+                                            }
+                                        }
                                     }
                                 }
 

@@ -38,7 +38,7 @@ See [docs/BUILD.md](docs/BUILD.md). Release signing is described in [docs/RELEAS
 
 Signed release APK: [DEKHO-BOX-1.3.1-release.apk](dist/DEKHO-BOX-1.3.1-release.apk).
 
-SHA-256: `f2cfa9ddb796e1589bfb5b1852c4f23b434508a709de517b799d4f94e5d144a9`
+SHA-256: `361ebcb7c3b6cdb80208f004c8f7ac7ca12440374db8953837ae7239dc32d197`
 
 The app checks GitHub for a new release on launch. When one exists, the APK downloads inside the app and the Android installer opens at once, so the update starts from the app itself. If Android asks for permission to install unknown apps, allow it and come back to the app: the installer opens again by itself.
 

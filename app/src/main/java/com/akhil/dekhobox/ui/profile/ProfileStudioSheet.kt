@@ -1649,20 +1649,6 @@ fun ProfileStudioSheet(
                                 }
                             }
 
-                            if (!entitlements.hasAnyCosmetics && com.akhil.dekhobox.core.BuildConfig.IS_SIDELOAD_BUILD) {
-                                Spacer(modifier = Modifier.height(Dimens.spacing16))
-                                com.akhil.dekhobox.ui.gifts.ProfileCosmeticsTeaseBanner(
-                                    previewProfileName = name.ifBlank { existingProfile?.name ?: "Your Profile" },
-                                    onExploreGiftBox = {
-                                        animateDismiss {
-                                            com.akhil.dekhobox.data.gifts.GiftManager
-                                                .getInstance(context)
-                                                .requestOpenGiftBox(null)
-                                        }
-                                    }
-                                )
-                            }
-
                             Spacer(modifier = Modifier.height(Dimens.spacing16))
                         }
 

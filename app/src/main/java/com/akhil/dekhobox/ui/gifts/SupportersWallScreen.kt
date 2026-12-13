@@ -469,7 +469,7 @@ fun SupportersWallScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Verified Buy Me a Coffee members and one-time supporters appear here automatically with their tier badge. Email addresses are never displayed.",
+                        text = "Verified supporters appear here automatically with their tier badge. Email addresses are never displayed.",
                         style = AppGlassTypography.body.copy(
                             fontSize = 13.sp,
                             color = SettingsTokens.TextWhite72,
@@ -520,7 +520,7 @@ fun SupportersWallScreen(
         // Quiet privacy footer
         Spacer(modifier = Modifier.height(24.dp))
         Text(
-            text = "Names and public notes come directly from Buy Me a Coffee. Emails remain strictly private.",
+            text = "Names and public notes come from the supporter receipt. Emails remain strictly private.",
             style = AppGlassTypography.caption.copy(
                 fontSize = 11.sp,
                 color = SettingsTokens.TextWhite42,

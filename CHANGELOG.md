@@ -10,7 +10,7 @@ Search, Home and profile customization release. Install over 1.3.0; the signing 
 - Every result row now shows the provider that supplied it, and provider chips filter the list when more than one provider has results.
 - "May you like" now uses normal 2:3 poster cards (132 dp wide) instead of two full-width cards.
 - New blurred hero background: the artwork of the poster page that is on screen now sits behind the Home feed, and it changes with the banner.
-- All bundled profile scenes, avatars and banners are free. The Buy Me a Coffee buttons, receipt claim rows and support rows are removed.
+- All bundled profile scenes, avatars and banners are free. The Buy Me a Coffee buttons, receipt claim rows, claim dialog, supporter tease cards and support rows are removed.
 - Profile studio has a "Customize Profile" section with a Reset button next to the live preview.
 
 ## DEKHO BOX 1.3.0

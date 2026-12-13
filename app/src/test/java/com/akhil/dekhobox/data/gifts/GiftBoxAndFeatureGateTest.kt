@@ -187,7 +187,7 @@ class GiftBoxAndFeatureGateTest {
             }
         )
         assertTrue(GiftManager.humanizeGiftError("TRANSFER_COOLDOWN_ACTIVE", null).contains("7 days"))
-        assertTrue(GiftManager.humanizeGiftError("CLAIM_OWNED_BY_OTHER_ACCOUNT", null).contains("another Google account"))
+        assertTrue(GiftManager.humanizeGiftError("CLAIM_OWNED_BY_OTHER_ACCOUNT", null).contains("another account"))
     }
 
     @Test

@@ -1,0 +1,41 @@
+name: Attach dist APKs to their releases
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    name: Attach APK assets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Attach each dist APK to its release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for apk in dist/*.apk; do
+            [ -e "$apk" ] || continue
+            name=$(basename "$apk")
+            version=$(printf '%s' "$name" | sed -n 's/^DEKHO-BOX-\([0-9][0-9.]*\)-release\.apk$/\1/p')
+            [ -n "$version" ] || continue
+            tag="v$version"
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              echo "No release for $tag, skip $name"
+              continue
+            fi
+            if gh release view "$tag" --json assets -q '.assets[].name' | grep -qx "$name"; then
+              echo "$tag already has $name"
+            else
+              echo "Uploading $name to $tag"
+              gh release upload "$tag" "$apk"
+            fi
+          done

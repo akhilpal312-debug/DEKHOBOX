@@ -191,7 +191,7 @@ fun UpiQrPanel(
     }
 }
 
-private fun loadQrBitmap(context: Context) = runCatching {
+internal fun loadQrBitmap(context: Context) = runCatching {
     context.assets.open(SupportContent.QR_ASSET_PATH).use { stream ->
         BitmapFactory.decodeStream(stream)?.asImageBitmap()
     }

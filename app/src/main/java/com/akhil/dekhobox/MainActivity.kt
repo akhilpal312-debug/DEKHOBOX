@@ -142,6 +142,11 @@ class MainActivity : ComponentActivity() {
             registerReceiver(pipReceiver, filter)
         }
 
+        // The optional support popup is due on every 5th cold launch only; a warm start never
+        // counts and never shows it.
+        val supportPromptDue = savedInstanceState == null &&
+            com.akhil.dekhobox.ui.donate.SupportPromptPrefs.registerLaunch(applicationContext)
+
         val isWarmStart = savedInstanceState != null || hasShownSplashInProcess
         if (!isWarmStart) {
             com.akhil.dekhobox.ui.splash.AppLaunchCoordinator.reset()
@@ -173,6 +178,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             DekhoBoxTheme {
                 var showSplash by rememberSaveable { mutableStateOf(!isWarmStart) }
+                var showSupportPrompt by rememberSaveable { mutableStateOf(true) }
 
                 androidx.compose.runtime.LaunchedEffect(showSplash) {
                     if (!showSplash) {
@@ -200,6 +206,12 @@ class MainActivity : ComponentActivity() {
                                 hasShownSplashInProcess = true
                                 showSplash = false
                             }
+                        )
+                    }
+
+                    if (!showSplash && supportPromptDue && showSupportPrompt) {
+                        com.akhil.dekhobox.ui.donate.SupportLaunchPopup(
+                            onDismiss = { showSupportPrompt = false }
                         )
                     }
                 }

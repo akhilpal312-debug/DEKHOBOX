@@ -10,6 +10,7 @@ Support (Donate) release. Install over 1.4.0; the signing key is the same.
 - Animated emoji are real Lottie files from Google's Noto Emoji Animation set (CC BY 4.0), about 230 KB in total. If a file cannot be read, a drawn sad face is used instead of an empty box.
 - The QR code is shown from the bundled image, so the app makes no fake code. You can save it as a PNG or share it to another app.
 - The app never handles a payment. It does not read payment details, does not confirm a payment, and cannot see if you paid. Payment happens inside your own UPI app.
+- New in this build: on every 5th cold launch a small popup shows the same UPI QR with a short note. One tap on "Not now" closes it. It never shows twice in one launch, and returning from the background does not count as a launch.
 - The Support sheet never opens by itself and never repeats.
 
 ## DEKHO BOX 1.4.0

@@ -22,6 +22,11 @@ object SupportContent {
         "donate/emoji/1f614.json"  // pensive face
     )
 
+    /** Short note shown under the QR in the popup that appears every 5th launch. */
+    const val LAUNCH_POPUP_NOTE =
+        "My home situation is a little difficult. I work hard to keep Dekho Box improving and free for everyone. " +
+            "If you enjoy the app, a small support would mean a lot to me. \u2764\uFE0F"
+
     /** How long one emoji stays on screen before the next one fades in. */
     const val EMOJI_ROTATE_MS = 9_000L
 

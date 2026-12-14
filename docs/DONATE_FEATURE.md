@@ -12,6 +12,8 @@ shows a QR image and never handles a payment.
 | `ui/donate/AnimatedSupportEmoji.kt` | Lottie playback plus asset rotation. Falls back to a drawn sad face when an animation cannot be read. |
 | `ui/donate/UpiQrPanel.kt` | QR card, "Scan to Support" heading, Save and Share actions. |
 | `ui/donate/SupportContent.kt` | Messages, UPI ID, asset paths, rotation timings. |
+| `ui/donate/SupportLaunchPopup.kt` | Small popup with the QR and a short note, shown on every 5th launch. |
+| `ui/donate/SupportPromptPrefs.kt` | Persisted cold-launch counter (one popup per 5 launches). |
 | `app/src/main/assets/donate/upi_qr.png` | The UPI QR image that is shown. |
 | `app/src/main/assets/donate/emoji/*.json` | Noto animated emoji (Lottie JSON). |
 | `app/src/main/assets/donate/LICENSE_NOTO_EMOJI.txt` | CC BY 4.0 attribution. |
@@ -40,3 +42,14 @@ not stated, so they cannot be shipped safely.
 - Save uses the system file picker (no storage permission). Share uses `FileProvider` from
   `cacheDir/donate/`, declared in `res/xml/file_paths.xml`.
 - The sheet opens only on tap. It never opens on launch and never repeats.
+
+## The 5-launch popup
+
+`SupportPromptPrefs.registerLaunch()` runs once per cold start in `MainActivity.onCreate`,
+only when `savedInstanceState == null`. It adds one to a counter in the
+`dekhobox_support_prompt` preferences file and returns true when the counter reaches a multiple
+of 5. `SupportLaunchPopup` then shows the same bundled QR with a short note after the splash
+finishes. "Not now" closes it for that launch.
+
+The popup is not a sheet, so it does not depend on the player or navigation state. It shows the
+QR directly, so there is one tap fewer than in the sheet.

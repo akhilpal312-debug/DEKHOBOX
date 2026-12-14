@@ -29,7 +29,7 @@ Stremio manifest: `https://movebox-metadata-provider.vercel.app/manifest.json`
 
 Tested on 13 December 2026.
 
-Deployed service (all paths): **failing**. Every request returns HTTP 500 with `x-vercel-error: FUNCTION_INVOCATION_FAILED`.
+Deployed service (all paths): **failing**. Every request returns HTTP 500 with `x-vercel-error: FUNCTION_INVOCATION_FAILED`. The cause is the missing root entrypoint: Vercel needs a root `app.js`/`index.js` that default-exports the Express app, and the first deployment only had `server/index.js` with an `app.listen()` call and no export.
 
 ```text
 /manifest.json
@@ -40,22 +40,32 @@ Deployed service (all paths): **failing**. Every request returns HTTP 500 with `
 
 The Vercel project `movebox-metadata-provider` shows the production deployment as READY, so the failure is at runtime, not at build time. Its previous deployment failed to build with `No entrypoint found in "/vercel/build"`.
 
-Same server source, run locally with `npm install && node server/index.js`:
+The corrected package in `movebox-server/`, run locally with `npm install && npm start` (14 December 2026):
 
 ```text
-GET /health                                200  metadata-only ok
-GET /manifest.json                         200  3 catalogs, resources catalog + meta
-GET /catalog/movie/movebox_movies.json     200  50 items
-GET /catalog/series/movebox_series.json    200  0 items
-GET /catalog/series/movebox_anime.json     200  0 items
-GET /catalog/movie/movebox_movies.json?search=raj   200  filtered items
-GET /meta/movie/movebox:raj-tilak-SVN8FpCXC98.json  200  title, poster, backdrop, synopsis
+GET /health                                          200  metadata-only ok
+GET /manifest.json                                   200  3 catalogs, resources catalog + meta
+GET /catalog/movie/movebox_movies.json               200  50 items, about 1.0 s cold
+GET /catalog/series/movebox_series.json              200  50 items
+GET /catalog/series/movebox_anime.json               200  26 items
+GET /catalog/series/movebox_series/search=percy.json 200  1 item (path form)
+GET /catalog/series/movebox_anime.json?search=dragon 200  1 item (query form)
+GET /catalog/movie/movebox_movies/skip=100.json      200  next page
+GET /catalog/tv/movebox_movies.json                  400  empty metas
+GET /catalog/movie/nope.json                         404  empty metas
+GET /meta/movie/movebox:jagun-jagun-2-war-of-warriors-uZlUXjCLZz7.json  200  title, poster, year, genres, synopsis
+GET /meta/series/movebox:percy-jackson-and-the-olympians-OxG19N1Uao3.json  200  type series, title cleaned
+GET /meta/movie/bad-id.json                          400  empty meta
 ```
+
+## Server package
+
+The deployable service lives in `movebox-server/`. It is a metadata-only Express app with a root `index.js` entrypoint for Vercel. See `movebox-server/README.md` for the layout, the deploy steps and the local test results.
 
 ## Known limits
 
-- The deployed service must be redeployed before the app can show Movebox data.
-- The service parses the public Movebox home page. In the local run only the movies catalog returned items; series and anime catalogs were empty because the home page sections were not classified as series.
-- Catalog posters are often `null` because the page loads images lazily; detail pages do return the poster.
-- Addon search from the app uses the path form `/catalog/<type>/<id>/search=<q>.json`, but the service only reads `?search=`. Stremio addon search therefore does not work against this service; the native provider handles search.
+- The deployed service at `https://movebox-metadata-provider.vercel.app` still returns HTTP 500 until `movebox-server/` is deployed as the project root.
+- The service parses the public Movebox home page. Section headings now drive the type, so movies, series and anime each return items locally (50, 50 and 26).
+- Catalog posters are `null` because the site draws card covers in the browser; detail pages do return the poster.
+- Search works in both forms: `?search=` and Stremio's path form `/catalog/<type>/<id>/search=<q>.json`.
 - Catalog items are a snapshot of the public home page, not a full site search.

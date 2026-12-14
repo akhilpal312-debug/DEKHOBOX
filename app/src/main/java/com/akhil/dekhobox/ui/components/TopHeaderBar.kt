@@ -9,17 +9,21 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -95,6 +99,7 @@ import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
 
 private val NotificationsIcon = Icons.Outlined.Notifications
+private val SupportHeartIcon = Icons.Outlined.Favorite
 
 /**
  * Shared Top Header Bar surface implementing DekhoBox's canonical Home Header design tokens:
@@ -345,7 +350,7 @@ fun TopHeaderBar(
     val snackbarController = LocalSnackbarController.current
     val profileManager = remember { com.akhil.dekhobox.data.profile.ProfileManager.getInstance(context) }
     val activeProfile by profileManager.activeProfile.collectAsState()
-    var showProfileSheet by remember { mutableStateOf(false) }
+    var showDonateSheet by remember { mutableStateOf(false) }
     val isIgnitionActive by AppLaunchCoordinator.isIgnitionActive.collectAsState()
     val isHeaderRevealReady by AppLaunchCoordinator.isHeaderRevealReady.collectAsState()
 
@@ -401,66 +406,80 @@ fun TopHeaderBar(
                 Modifier
             }
 
-            // Left: user profile
-            Box(modifier = headerButtonsModifier) {
+            // Left: balanced spacer so the wordmark stays optically centred
+            // (the right cluster holds two 48dp action buttons).
+            Spacer(
+                modifier = Modifier
+                    .width(Dimens.minTouchTarget * 2 + Dimens.spacing4)
+                    .height(Dimens.minTouchTarget)
+            )
+
+            // Centre: brand wordmark. The right cluster takes two buttons now, so the wordmark
+            // shrinks on narrow screens instead of getting cut off.
+            BoxWithConstraints(modifier = Modifier.weight(1f)) {
+                val wordmarkFontSize = when {
+                    maxWidth < 120.dp -> 18.sp
+                    maxWidth < 150.dp -> 21.sp
+                    maxWidth < 190.dp -> 24.sp
+                    else -> 26.sp
+                }
+                Text(
+                    text = "\uD835\uDD07\uD835\uDD22\uD835\uDD28\uD835\uDD2C\uD835\uDD1F\uD835\uDD2C\uD835\uDD35",
+                    style = AppTypography.wordmark.copy(
+                        fontFamily = DekhoBoxWordmarkFontFamily,
+                        fontSize = wordmarkFontSize,
+                        letterSpacing = 0.sp
+                    ),
+                    color = Color.White,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .onGloballyPositioned { coords ->
+                            val pos = coords.positionInRoot()
+                            AppLaunchCoordinator.reportWordmarkTarget(pos)
+                        }
+                        .graphicsLayer {
+                            val hp = headerRevealAnim.value
+                            alpha = hp
+                            translationY = if (!reduceMotion && hp < 0.999f) {
+                                (1f - hp) * with(density) { -3.dp.toPx() }
+                            } else {
+                                0f
+                            }
+                        }
+                )
+            }
+
+            // Right: support (heart) and notifications bell (dot = update available)
+            Row(
+                modifier = headerButtonsModifier,
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Dimens.spacing4)
+            ) {
                 HeaderGlassActionButton(
-                    onClickLabel = "Profile: ${activeProfile.name}",
-                    onClick = { showProfileSheet = true },
+                    onClickLabel = "Support Dekho Box",
+                    onClick = { showDonateSheet = true },
                     floatingOverArtwork = isButtonsFloatingOverArtwork,
                     hazeState = hazeState,
                     isAmoled = isAmoled,
-                    reduceMotion = reduceMotion,
-                    innerPadding = Dimens.spacing2
+                    reduceMotion = reduceMotion
                 ) { pressProgress ->
-                    com.akhil.dekhobox.ui.profile.ProfileAvatarImage(
-                        avatarId = activeProfile.avatarId,
-                        size = 36.dp,
+                    Icon(
+                        imageVector = SupportHeartIcon,
+                        contentDescription = "Support Dekho Box",
+                        tint = Color.White,
                         modifier = Modifier
-                            .size(36.dp)
-                            .aspectRatio(1f)
+                            .size(Dimens.iconS)
                             .liquidButtonIconMotion(
                                 pressProgress = pressProgress,
-                                scaleBoost = 0.05f,
+                                scaleBoost = 0.22f,
                                 reduceMotion = reduceMotion
-                            ),
-                        borderColor = if (hasCollectorLook) GoldAccent.copy(alpha = 0.72f) else Color.Transparent,
-                        borderWidth = if (hasCollectorLook) 1.25.dp else 0.dp,
-                        contentDescription = "Profile: ${activeProfile.name}"
+                            )
                     )
                 }
-            }
 
-            // Centre: brand wordmark
-            Text(
-                text = "\uD835\uDD07\uD835\uDD22\uD835\uDD28\uD835\uDD2C\uD835\uDD1F\uD835\uDD2C\uD835\uDD35",
-                style = AppTypography.wordmark.copy(
-                    fontFamily = DekhoBoxWordmarkFontFamily,
-                    fontSize = 26.sp,
-                    letterSpacing = 0.sp
-                ),
-                color = Color.White,
-                textAlign = TextAlign.Center,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .weight(1f)
-                    .onGloballyPositioned { coords ->
-                        val pos = coords.positionInRoot()
-                        AppLaunchCoordinator.reportWordmarkTarget(pos)
-                    }
-                    .graphicsLayer {
-                        val hp = headerRevealAnim.value
-                        alpha = hp
-                        translationY = if (!reduceMotion && hp < 0.999f) {
-                            (1f - hp) * with(density) { -3.dp.toPx() }
-                        } else {
-                            0f
-                        }
-                    }
-            )
-
-            // Right: notifications bell (dot = update available)
-            Box(modifier = headerButtonsModifier) {
                 HeaderGlassActionButton(
                     onClickLabel = "Notifications",
                     onClick = {
@@ -503,21 +522,9 @@ fun TopHeaderBar(
         }
     }
 
-    var showProfileManagement by remember { mutableStateOf(false) }
-
-    if (showProfileSheet) {
-        com.akhil.dekhobox.ui.profile.QuickProfileSwitcherDialog(
-            onDismissRequest = { showProfileSheet = false },
-            onManageProfilesClick = {
-                showProfileSheet = false
-                showProfileManagement = true
-            }
-        )
-    }
-
-    if (showProfileManagement) {
-        com.akhil.dekhobox.ui.profile.ProfileManagementSheet(
-            onDismiss = { showProfileManagement = false }
+    if (showDonateSheet) {
+        com.akhil.dekhobox.ui.donate.DonateSheet(
+            onDismiss = { showDonateSheet = false }
         )
     }
 }

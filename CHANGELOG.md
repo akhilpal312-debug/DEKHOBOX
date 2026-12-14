@@ -1,5 +1,17 @@
 # Changelog
 
+## DEKHO BOX 1.5.0
+
+Support (Donate) release. Install over 1.4.0; the signing key is the same.
+
+- The top bar now has two action buttons on the right: Support (heart) and Notifications. The profile button is removed from the header.
+- New Support sheet: it opens only when you tap the heart. It shows an animated pleading emoji, a short message, and a "Donate via UPI" button that reveals the UPI QR code.
+- The emotion message and the emoji change slowly while the sheet is open, so the screen does not look frozen. With reduced motion on, the emoji stays still.
+- Animated emoji are real Lottie files from Google's Noto Emoji Animation set (CC BY 4.0), about 230 KB in total. If a file cannot be read, a drawn sad face is used instead of an empty box.
+- The QR code is shown from the bundled image, so the app makes no fake code. You can save it as a PNG or share it to another app.
+- The app never handles a payment. It does not read payment details, does not confirm a payment, and cannot see if you paid. Payment happens inside your own UPI app.
+- The Support sheet never opens by itself and never repeats.
+
 ## DEKHO BOX 1.4.0
 
 Movebox metadata provider release. Install over 1.3.1; the signing key is the same.

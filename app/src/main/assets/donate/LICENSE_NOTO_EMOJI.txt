@@ -1,0 +1,21 @@
+Animated support emoji used by the Dekho Box Support sheet
+==========================================================
+
+Source: Noto Emoji Animation (Google Fonts)
+        https://googlefonts.github.io/noto-emoji-animation/
+Files obtained from: https://github.com/quarrel/noto-emoji-dotlottie
+Files bundled:
+  emoji/1f97a.json  pleading face
+  emoji/1f622.json  crying face
+  emoji/1f62d.json  loudly crying face
+  emoji/1f614.json  pensive face
+
+License: CC BY 4.0
+         https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: Animated emoji artwork by Google (Noto Emoji Animation), licensed under
+Creative Commons Attribution 4.0 International. Files were not modified apart from
+renaming.
+
+The QR image (upi_qr.png) is the developer's own UPI payment code and is not part of
+any third-party asset set.

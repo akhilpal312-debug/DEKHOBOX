@@ -21,6 +21,16 @@
 - Optional Trakt and Simkl sync, and Debrid link services
 - Android TV companion pairing
 
+## Screenshots
+
+The screens below are from DEKHO BOX 1.5.0 on a 720x1600 Android phone.
+
+| Home | Search | Anime |
+| --- | --- | --- |
+| <img src="docs/screenshots/01-home.jpg" width="220" alt="Home screen with the heart and bell icons in the top bar"> | <img src="docs/screenshots/02-search.jpg" width="220" alt="Search screen with trending titles"> | <img src="docs/screenshots/04-anime.jpg" width="220" alt="Anime screen with trending anime series"> |
+| **Settings** | **Movie details** | |
+| <img src="docs/screenshots/03-settings.jpg" width="220" alt="Settings screen with playback, appearance and integrations"> | <img src="docs/screenshots/05-movie-details.jpg" width="220" alt="Movie details screen with play, watchlist, playlist and download"> | |
+
 ## Local profiles, no account needed
 
 You can open the app and use it without any sign-in. Create one or more profiles on the device. Each profile keeps its own avatar, photo, watch history, continue watching and watchlist. Profile data is saved in local storage (SharedPreferences and files).
